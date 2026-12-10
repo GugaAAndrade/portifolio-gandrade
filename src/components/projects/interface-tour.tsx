@@ -37,13 +37,13 @@ const details: Record<string, [Detail, Detail]> = {
   "neccup-system": [
     {
       label: "Próxima partida",
-      position: "18% 74%",
+      position: "18% 64%",
       description:
         "A página da edição destaca o próximo confronto com horário e times. O acesso à lista de jogos fica logo acima.",
     },
     {
       label: "Resumo da edição",
-      position: "30% 97%",
+      position: "30% 84%",
       description:
         "Rodada, times, atletas e gols ficam na mesma faixa para que a torcida acompanhe o campeonato em contexto.",
     },
@@ -157,7 +157,7 @@ export function InterfaceTour({
             src={src}
             alt={`Detalhe da interface de ${title}: ${active.label}`}
             width={1280}
-            height={slug === "neccup-system" ? 708 : 820}
+            height={820}
             style={{ transformOrigin: active.position }}
             sizes="(max-width: 740px) 90vw, 58vw"
           />

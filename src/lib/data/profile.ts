@@ -181,7 +181,7 @@ export const liveProjects: LiveProject[] = [
       "Placares ao vivo, tabelas, atletas e o histórico de cada edição do Fut7.",
     stack: ["Next.js", "Firebase", "Firestore"],
     domain: "neccup.com.br",
-    screen: "/work/screens/neccup.webp",
+    screen: "/work/screens/neccup-2026.webp",
     mobile: "/work/mobile/neccup.jpg",
     url: "https://www.neccup.com.br",
   },

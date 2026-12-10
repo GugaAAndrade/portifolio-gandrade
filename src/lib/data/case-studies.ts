@@ -88,7 +88,7 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
   },
   "neccup-system": {
     screen: {
-      src: "/work/screens/neccup.webp",
+      src: "/work/screens/neccup-2026.webp",
       caption:
         "Abertura da edição 2026, com a próxima partida e acesso à classificação.",
     },
