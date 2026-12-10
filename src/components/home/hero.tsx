@@ -27,7 +27,6 @@ const logLines = [
 export function Hero({ projectCount }: { projectCount: number }) {
   return (
     <section id="inicio" className="hx">
-      <div className="hx-grid-bg" aria-hidden="true" />
       <div className="hm-wrap hx-layout">
         <div className="hx-copy">
           <p className="hx-tag hm-rise" style={{ "--d": "0ms" } as React.CSSProperties}>
