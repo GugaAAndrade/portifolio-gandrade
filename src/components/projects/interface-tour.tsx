@@ -132,38 +132,68 @@ export function InterfaceTour({
   const [index, setIndex] = useState(0);
   const options = details[slug];
   if (!options) return null;
-  const active = options[index];
+  const point = (position: string) => {
+    const [x, y] = position.split(" ");
+    return { "--x": x, "--y": y } as React.CSSProperties;
+  };
   return (
     <section id="interface" className="study-chapter study-tour">
       <h2 className="study-section-title">Por dentro da interface</h2>
-      <div className="tour-toolbar">
-        <ScanLine size={18} aria-hidden="true" />
-        <div role="group" aria-label="Escolher detalhe da interface">
+      <p className="tour-hint">
+        <ScanLine size={15} aria-hidden="true" /> Toque nos pontos ou nos
+        cartões para ver cada detalhe da tela.
+      </p>
+      <figure className="tour-frame">
+        <div className="tour-bar" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <strong>{title}</strong>
+        </div>
+        <div className="tour-screen">
+          <Image
+            src={src}
+            alt={`Tela de ${title}`}
+            width={1280}
+            height={820}
+            sizes="(max-width: 740px) 92vw, 60vw"
+          />
+          <span
+            className="tour-spot"
+            style={point(options[index].position)}
+            aria-hidden="true"
+          />
           {options.map((option, i) => (
             <button
               key={option.label}
               type="button"
-              aria-pressed={i === index}
+              className="tour-pin"
+              style={point(option.position)}
+              data-on={i === index ? "" : undefined}
+              aria-label={`Ver detalhe: ${option.label}`}
               onClick={() => setIndex(i)}
             >
-              {option.label}
+              {i + 1}
             </button>
           ))}
         </div>
-      </div>
-      <figure>
-        <div className="tour-crop">
-          <Image
-            src={src}
-            alt={`Detalhe da interface de ${title}: ${active.label}`}
-            width={1280}
-            height={820}
-            style={{ transformOrigin: active.position }}
-            sizes="(max-width: 740px) 90vw, 58vw"
-          />
-        </div>
-        <figcaption aria-live="polite">{active.description}</figcaption>
       </figure>
+      <ol className="tour-notes">
+        {options.map((option, i) => (
+          <li key={option.label}>
+            <button
+              type="button"
+              aria-pressed={i === index}
+              onClick={() => setIndex(i)}
+              onMouseEnter={() => setIndex(i)}
+            >
+              <span className="tour-num">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{option.label}</strong>
+              <span>{option.description}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
