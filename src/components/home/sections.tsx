@@ -127,10 +127,10 @@ export function About() {
           </figure>
           <div className="hm-about-body">
             <h2 className="hm-h2" data-reveal>
-              Do robô que tira trabalho manual do banco ao jogo no ar:{" "}
+              Uno desenvolvimento web, automação e IA{" "}
               <em>
-                construo o sistema inteiro, entendendo o problema antes de
-                escrever o código.
+                para transformar rotina manual em sistemas que funcionam
+                sozinhos.
               </em>
             </h2>
             <div className="hm-about-cols" data-reveal>
