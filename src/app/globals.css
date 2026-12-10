@@ -227,3 +227,72 @@ body {
 ::selection {
   background: hsl(var(--brand-to) / 0.25);
 }
+
+/* ===== Admin: identidade azul-noite & âmbar ===== */
+.site-theme {
+  color-scheme: dark;
+  --background: 221 55% 10%;
+  --foreground: 216 47% 95%;
+  --muted: 220 48% 17%;
+  --muted-foreground: 219 20% 62%;
+  --card: 220 54% 14%;
+  --card-foreground: 216 47% 95%;
+  --border: 220 35% 22%;
+  --input: 220 35% 24%;
+  --ring: 37 91% 55%;
+  --primary: 37 91% 55%;
+  --primary-foreground: 221 55% 10%;
+  --secondary: 220 48% 17%;
+  --secondary-foreground: 216 47% 95%;
+  --accent: 220 48% 20%;
+  --accent-foreground: 216 47% 95%;
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --brand-from: 37 91% 55%;
+  --brand-to: 37 91% 55%;
+  --radius: 12px;
+  background:
+    radial-gradient(60% 50% at 100% 0%, #1d3a6b66, transparent 60%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-geist), Arial, sans-serif;
+}
+.site-theme .story-grid {
+  background-image:
+    linear-gradient(#ffffff0d 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(80% 70% at 50% 30%, #000 30%, transparent 85%);
+  opacity: 1;
+}
+.site-theme .soft-vignette {
+  background: none;
+}
+.site-theme ::selection {
+  background: #f5a524;
+  color: #0b1426;
+}
+.admin-kicker {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: hsl(var(--muted-foreground));
+}
+.admin-kicker::before {
+  content: "~/";
+  margin-right: 2px;
+  opacity: 0.7;
+}
+.admin-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: #f5a524;
+  color: #0b1426;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.08em;
+}

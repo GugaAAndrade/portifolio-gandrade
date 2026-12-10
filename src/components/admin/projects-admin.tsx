@@ -219,13 +219,13 @@ export function ProjectsAdmin() {
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Gestão</p>
+          <p className="admin-kicker">gestão</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Projetos</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Adicione, edite e publique projetos com imagens, stack e links.
           </p>
         </div>
-        <Button onClick={startCreate} variant="premium">
+        <Button onClick={startCreate}>
           <Plus className="mr-2 size-4" />
           Novo projeto
         </Button>
@@ -255,7 +255,7 @@ export function ProjectsAdmin() {
                       {t}
                     </Badge>
                   ))}
-                  {p.featured ? <Badge variant="premium">Destaque</Badge> : null}
+                  {p.featured ? <Badge variant="premium" className="dark:text-primary-foreground">Destaque</Badge> : null}
                 </div>
               </div>
 
@@ -295,7 +295,7 @@ export function ProjectsAdmin() {
         <DialogTrigger asChild>
           <span className="hidden" />
         </DialogTrigger>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="site-theme max-w-2xl">
           <DialogHeader>
             <DialogTitle>{editing ? "Editar projeto" : "Novo projeto"}</DialogTitle>
             <DialogDescription>
@@ -510,7 +510,7 @@ export function ProjectsAdmin() {
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                 Cancelar
               </Button>
-              <Button type="submit" variant="premium" disabled={saveMutation.isPending}>
+              <Button type="submit" disabled={saveMutation.isPending}>
                 {saveMutation.isPending ? (
                   <>
                     <Loader2 className="mr-2 size-4 animate-spin" />

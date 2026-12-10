@@ -34,7 +34,7 @@ export function LeadsAdmin() {
 
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Inbox</p>
+      <p className="admin-kicker">inbox</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">Leads</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Mensagens do formulário de contato.

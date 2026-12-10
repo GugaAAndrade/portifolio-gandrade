@@ -65,13 +65,11 @@ export default function AdminLoginForm() {
       </div>
 
       <div className="flex items-start gap-3">
-        <span className="inline-flex size-11 items-center justify-center rounded-[calc(var(--radius)-6px)] bg-[hsl(var(--brand-to))] text-white/90 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.7)]">
+        <span className="inline-flex size-11 items-center justify-center rounded-[calc(var(--radius)-4px)] bg-primary text-primary-foreground">
           <Lock className="size-5" />
         </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Área administrativa
-          </p>
+          <p className="admin-kicker">área administrativa</p>
           <h1 className="mt-2 text-xl font-semibold tracking-tight">Login admin</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Acesso restrito. Use seu e-mail autorizado.
@@ -95,7 +93,7 @@ export default function AdminLoginForm() {
 
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
-        <Button type="submit" variant="premium" size="lg" className="w-full" disabled={loading}>
+        <Button type="submit" size="lg" className="w-full" disabled={loading}>
           {loading ? (
             <>
               <Loader2 className="mr-2 size-4 animate-spin" />

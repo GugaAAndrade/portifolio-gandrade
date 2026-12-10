@@ -35,9 +35,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 md:grid-cols-12">
         <aside className="md:col-span-3">
           <div className="sticky top-20 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_24px_60px_-46px_rgba(0,0,0,0.75)]">
-            <div className="px-2 pb-3">
-              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Painel</p>
-              <p className="mt-2 text-lg font-semibold tracking-tight">Admin</p>
+            <div className="flex items-center gap-3 px-2 pb-4">
+              <span className="admin-mark" aria-hidden="true">
+                g/a
+              </span>
+              <div>
+                <p className="text-sm font-semibold tracking-tight">Gustavo Andrade</p>
+                <p className="admin-kicker">admin</p>
+              </div>
             </div>
             <nav className="grid gap-1">
               {items.map((it) => {
@@ -50,7 +55,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     className={cn(
                       "flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition",
                       active
-                        ? "border border-[hsl(var(--brand-to)/0.45)] bg-[hsl(var(--brand-to)/0.1)] text-foreground"
+                        ? "border border-primary/40 bg-primary/10 text-foreground [&>svg]:text-primary"
                         : "border border-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                     )}
                   >

@@ -27,7 +27,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Resumo</p>
+      <p className="admin-kicker">resumo</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">Dashboard</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Métricas rápidas e atalhos para o CRUD.
@@ -36,7 +36,7 @@ export default async function AdminDashboardPage() {
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-border/70 bg-card p-6">
           <p className="text-sm text-muted-foreground">Projetos</p>
-          <p className="mt-2 text-4xl font-semibold tracking-tight">
+          <p className="mt-2 text-4xl font-semibold tracking-tight text-primary">
             {projectsCount}
           </p>
           <Button asChild variant="outline" className="mt-4 w-full">
@@ -48,7 +48,7 @@ export default async function AdminDashboardPage() {
         </div>
         <div className="rounded-2xl border border-border/70 bg-card p-6">
           <p className="text-sm text-muted-foreground">Leads</p>
-          <p className="mt-2 text-4xl font-semibold tracking-tight">{leadsCount}</p>
+          <p className="mt-2 text-4xl font-semibold tracking-tight text-primary">{leadsCount}</p>
           <Button asChild variant="outline" className="mt-4 w-full">
             <Link href="/admin/leads">
               <Inbox className="mr-2 size-4" />
