@@ -4090,3 +4090,11 @@ html:not(.hm-js) .wk-trace li {
     top: 0;
   }
 }
+.hk-entry header {
+  flex-wrap: wrap;
+}
+.hk-event {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #56637a;
+}

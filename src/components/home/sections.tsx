@@ -423,13 +423,16 @@ export function Education() {
 
 export function Hackathons() {
   const nominees = hackathons.filter((h) => h.nominee).length;
+  const spaceAppsEditions = hackathons.filter(
+    (h) => h.event === "NASA Space Apps",
+  ).length;
   return (
     <section id="hackathons" className="hm-section hk">
       <div className="hm-wrap">
         <SectionLabel index="04" label="Hackathons" />
         <h2 className="hm-h2 hm-h2-spaced" data-reveal>
-          Três edições do NASA Space Apps.{" "}
-          <em>Duas indicações a Global Nominee.</em>
+          Quatro hackathons em Aracaju.{" "}
+          <em>Duas indicações a Global Nominee no NASA Space Apps.</em>
         </h2>
         <div className="hk-grid">
           <aside className="hk-aside" data-reveal>
@@ -450,23 +453,23 @@ export function Hackathons() {
               </span>
             </div>
             <p className="hk-intro">
-              Participei de todas as edições desde 2023 com a mesma equipe, a{" "}
-              <strong>{spaceApps.team}</strong>, no evento local de{" "}
-              {spaceApps.city}. Em cada uma, um desafio da NASA virou um projeto
-              funcionando em um fim de semana.
+              Participei de todas as edições do NASA Space Apps desde 2023 com
+              a mesma equipe, a <strong>{spaceApps.team}</strong>, no evento
+              local de {spaceApps.city}. Em 2024 também levei para o Hackathon
+              For Education uma ideia de ensino de idiomas com IA.
             </p>
             <dl className="hk-numbers">
               <div>
                 <dt>{hackathons.length}</dt>
-                <dd>edições</dd>
+                <dd>hackathons</dd>
               </div>
               <div>
                 <dt>{nominees}</dt>
                 <dd>Global Nominee</dd>
               </div>
               <div>
-                <dt>{hackathons.length}</dt>
-                <dd>projetos entregues</dd>
+                <dt>{spaceAppsEditions}</dt>
+                <dd>edições do Space Apps</dd>
               </div>
             </dl>
           </aside>
@@ -474,13 +477,14 @@ export function Hackathons() {
           <ol className="hk-list">
             {hackathons.map((hack, i) => (
               <li
-                key={hack.year}
+                key={`${hack.year}-${hack.project}`}
                 className="hk-entry"
                 data-reveal
                 style={{ "--i": i } as React.CSSProperties}
               >
                 <header>
                   <span className="hk-year">{hack.year}</span>
+                  <span className="hk-event">{hack.event}</span>
                   {hack.nominee && (
                     <span className="hk-nominee">
                       <Award size={13} /> Global Nominee
@@ -509,9 +513,11 @@ export function Hackathons() {
                         Estudo de caso <ArrowUpRight size={13} />
                       </Link>
                     )}
-                    <a href={hack.url} target="_blank" rel="noreferrer">
-                      Página na NASA <ArrowUpRight size={13} />
-                    </a>
+                    {hack.url && (
+                      <a href={hack.url} target="_blank" rel="noreferrer">
+                        Página na NASA <ArrowUpRight size={13} />
+                      </a>
+                    )}
                   </span>
                 </div>
               </li>

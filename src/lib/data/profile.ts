@@ -501,6 +501,7 @@ export const contactTopics = [
 ];
 
 export type Hackathon = {
+  event: string;
   year: string;
   challenge: string;
   project: string;
@@ -509,7 +510,7 @@ export type Hackathon = {
   summary: string;
   built: string[];
   stack: string[];
-  url: string;
+  url?: string;
 };
 
 export const spaceApps = {
@@ -534,6 +535,7 @@ export const spaceApps = {
 
 export const hackathons: Hackathon[] = [
   {
+    event: "NASA Space Apps",
     year: "2025",
     challenge: "A World Away: Hunting for Exoplanets with AI",
     project: "Exoplorer",
@@ -549,6 +551,7 @@ export const hackathons: Hackathon[] = [
     url: "https://www.spaceappschallenge.org/2025/find-a-team/moonmonkeys2/?tab=project",
   },
   {
+    event: "NASA Space Apps",
     year: "2024",
     challenge: "Leveraging Earth Observation Data for Informed Agricultural Decision-Making",
     project: "AgriTech",
@@ -563,6 +566,21 @@ export const hackathons: Hackathon[] = [
     url: "https://www.spaceappschallenge.org/nasa-space-apps-2024/find-a-team/moonmonkeys1/?tab=project",
   },
   {
+    event: "Hackathon For Education",
+    year: "2024",
+    challenge: "Facilitar e democratizar o ensino de línguas estrangeiras",
+    project: "GringoAI",
+    summary:
+      "Proposta de plataforma de idiomas com IA em que o aluno escolhe o ambiente, a situação e com quem quer conversar, praticando em cenários do dia a dia.",
+    built: [
+      "Conversas com IA em situações reais, como restaurante, aeroporto ou trabalho, no idioma escolhido.",
+      "Feedback durante a conversa, com sugestões de fala e relatório das maiores dificuldades.",
+      "Painel para o professor acompanhar o progresso e as interações de cada aluno.",
+    ],
+    stack: ["IA generativa", "Educação"],
+  },
+  {
+    event: "NASA Space Apps",
     year: "2023",
     challenge: "Habitable Exoplanets: Creating Worlds Beyond Our Own",
     project: "Project Exoplanets",
