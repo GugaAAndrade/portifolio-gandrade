@@ -1,13 +1,18 @@
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
-import { ScrollProgress } from "@/components/site/scroll-progress";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default function SiteLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <div className="site-theme min-h-dvh">
-      <ScrollProgress />
+    <div className="folio-shell">
+      <a className="folio-skip" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <SiteHeader />
-      <main>{children}</main>
+      <main id="conteudo">{children}</main>
       <SiteFooter />
     </div>
   );

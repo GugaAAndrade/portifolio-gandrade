@@ -1,24 +1,24 @@
-import { CalendarDays, ExternalLink, Github, Layers3, MessageCircle } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Github,
+} from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { InterfaceTour } from "@/components/projects/interface-tour";
 import { ProjectGallery } from "@/components/projects/project-gallery";
-import { FinalCta } from "@/components/site/final-cta";
-import { Reveal, Stagger, StaggerItem } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { caseStudies } from "@/lib/data/case-studies";
+import { isLegacyProject } from "@/lib/data/seed";
 import { getProjectBySlug, getProjects } from "@/lib/db/projects";
 import { absoluteUrl, getSiteUrl } from "@/lib/seo";
+import "./case-study.css";
 
 export const dynamic = "force-dynamic";
-
-export async function generateStaticParams() {
-  const projects = await getProjects();
-  return projects.map((project) => ({ slug: project.slug }));
-}
 
 export async function generateMetadata({
   params,
@@ -27,17 +27,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-
-  if (!project) {
+  if (!project)
     return {
       title: "Projeto não encontrado",
       robots: { index: false, follow: true },
     };
-  }
 
   const canonical = `/projects/${project.slug}`;
-  const image = project.coverImage ? absoluteUrl(project.coverImage) : absoluteUrl("/icon");
-
+  const image = absoluteUrl(
+    caseStudies[slug]?.screen.src || project.coverImage || "/icon",
+  );
   return {
     title: project.title,
     description: project.shortDescription,
@@ -65,194 +64,226 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const projects = await getProjects();
+  const project = projects.find((record) => record.slug === slug);
   if (!project) notFound();
 
-  const liveUrl = project.liveUrl?.trim() ? project.liveUrl : undefined;
-  const repoUrl = project.repoUrl?.trim() ? project.repoUrl : undefined;
-  const paragraphs = project.fullDescription.split(/\n{2,}/).map((item) => item.trim()).filter(Boolean);
-  const images = [project.coverImage, ...project.galleryImages].filter(Boolean) as string[];
-  const year = new Intl.DateTimeFormat("pt-BR", { year: "numeric" }).format(new Date(project.createdAt));
-
+  const story = caseStudies[slug];
+  const legacy = isLegacyProject(slug);
+  const publishedAt = new Date(project.createdAt);
+  const year = publishedAt.getUTCFullYear();
+  const gallery = [
+    ...new Set(
+      [
+        story?.screen.src,
+        project.coverImage,
+        ...project.galleryImages,
+        project.fallbackCoverImage,
+      ].filter((url): url is string => Boolean(url)),
+    ),
+  ];
+  const works = projects.filter((record) => !isLegacyProject(record.slug));
+  const currentIndex = works.findIndex((record) => record.slug === slug);
+  const next =
+    works.length > 0 ? works[(currentIndex + 1) % works.length] : undefined;
   const projectJsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
     description: project.shortDescription,
     url: absoluteUrl(`/projects/${project.slug}`),
-    image: [absoluteUrl(project.coverImage || "/icon"), ...project.galleryImages.map((image) => absoluteUrl(image))],
-    datePublished: new Date(project.createdAt).toISOString(),
-    author: {
-      "@type": "Person",
-      name: "Gustavo Andrade",
-      url: getSiteUrl(),
-    },
+    image: gallery.map(absoluteUrl),
+    datePublished: publishedAt.toISOString(),
+    author: { "@type": "Person", name: "Gustavo Andrade", url: getSiteUrl() },
   };
 
   return (
-    <div className="relative overflow-hidden pb-16 pt-[84px]">
+    <article className="study" data-project={project.slug}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
-
-      <div className="pointer-events-none absolute inset-0 -z-10 soft-vignette" />
-      <div className="pointer-events-none absolute inset-0 -z-10 story-grid opacity-20" />
-
-      <section className="relative overflow-hidden border-b border-border/50">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(80%_100%_at_50%_0%,hsl(var(--brand-to)/0.18),transparent_60%)]" />
-
-        <Reveal className="mx-auto max-w-6xl px-4 pb-14 pt-14 md:pb-18 md:pt-18" y={18}>
-          <div className="max-w-4xl">
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="premium">Projeto real</Badge>
-              <Badge variant="muted">{year}</Badge>
-            </div>
-
-            <SectionHeading
-              className="mt-2"
-              align="left"
-              title={project.title}
-              description={project.shortDescription}
-            />
-          </div>
-
-          <Stagger className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              { label: "Entregáveis visuais", value: String(images.length) },
-              { label: "Stack utilizada", value: String(project.stack.length) },
-              { label: "Segmento", value: project.tags[0] ?? "Projeto digital" },
-            ].map((item) => (
-              <StaggerItem key={item.label}>
-                <article className="surface-panel flex min-h-[140px] flex-col justify-center rounded-[1.6rem] p-6">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{item.label}</p>
-                  <p className="mt-2 text-3xl font-semibold tracking-tight text-white">{item.value}</p>
-                </article>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </Reveal>
-      </section>
-
-      <Reveal className="mx-auto mt-8 max-w-6xl px-4" y={16}>
-        <div className="space-y-6">
-          <section className="space-y-6">
-            {project.coverImage ? (
-              <article className="surface-panel overflow-hidden rounded-[2rem] p-3">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-[1.5rem]">
-                  <Image
-                    src={project.coverImage}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    priority
-                  />
-                </div>
-              </article>
-            ) : null}
-
-            <article className="surface-panel rounded-[1.9rem] p-6 md:p-8">
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[hsl(var(--brand-to))]">
-                <CalendarDays className="size-4" />
-                Narrativa do projeto
-              </div>
-
-              <div className="mt-5 space-y-4">
-                {(paragraphs.length ? paragraphs : [project.fullDescription]).map((paragraph, index) => (
-                  <p
-                    key={`${project.slug}-paragraph-${index}`}
-                    className="text-sm leading-8 text-muted-foreground md:text-base"
+      <header className="study-hero">
+        <div className="study-wrap">
+          <Link className="study-back" href="/projects">
+            <ArrowLeft size={16} aria-hidden="true" /> Arquivo de projetos
+          </Link>
+          <div className="study-hero-grid" data-media={gallery.length > 0}>
+            <div className="study-heading">
+              <p className="study-kicker">
+                <span />
+                {legacy
+                  ? "Escopo de serviço"
+                  : story
+                    ? "Estudo de caso"
+                    : "Projeto"}{" "}
+                / {year}
+              </p>
+              <h1>{project.title}</h1>
+              <p className="study-summary">{project.shortDescription}</p>
+              <div className="study-actions">
+                <a
+                  href={story ? "#desafio" : "#entrega"}
+                  className="study-action"
+                >
+                  {story ? "Ler estudo" : "Ver detalhes"}{" "}
+                  <ArrowDown size={16} aria-hidden="true" />
+                </a>
+                {project.liveUrl && (
+                  <a
+                    className="study-link"
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
                   >
-                    {paragraph}
-                  </p>
-                ))}
+                    Visitar projeto{" "}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    className="study-link"
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repositório <Github size={15} aria-hidden="true" />
+                  </a>
+                )}
               </div>
-
-              <div className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-                <Button asChild variant="premium" className="min-h-11 rounded-full">
-                  <Link href="/contact">
-                    Falar sobre projeto <MessageCircle className="size-4" />
-                  </Link>
-                </Button>
-
-                <Button asChild variant="outline" className="min-h-11 rounded-full">
-                  <Link href="/projects">Ver outros projetos</Link>
-                </Button>
-
-                {liveUrl ? (
-                  <Button asChild variant="outline" className="min-h-11 rounded-full">
-                    <a href={liveUrl} target="_blank" rel="noreferrer">
-                      Ver versão online <ExternalLink className="size-4" />
-                    </a>
-                  </Button>
-                ) : null}
-
-                {repoUrl ? (
-                  <Button asChild variant="outline" className="min-h-11 rounded-full">
-                    <a href={repoUrl} target="_blank" rel="noreferrer">
-                      Ver repositório <Github className="size-4" />
-                    </a>
-                  </Button>
-                ) : null}
+            </div>
+            {gallery.length > 0 && (
+              <ProjectGallery
+                key={slug}
+                images={gallery}
+                title={project.title}
+                captions={
+                  story
+                    ? { [story.screen.src]: story.screen.caption }
+                    : undefined
+                }
+              />
+            )}
+          </div>
+          <dl className="study-credits">
+            <div>
+              <dt>{story ? "Atuação" : "Autoria"}</dt>
+              <dd>{story?.role ?? "Gustavo Andrade"}</dd>
+            </div>
+            {project.tags.length > 0 && (
+              <div>
+                <dt>Área</dt>
+                <dd>{project.tags.join(" · ")}</dd>
               </div>
-            </article>
-
-            <article className="surface-panel rounded-[1.9rem] p-6 md:p-8">
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[hsl(var(--brand-to))]">
-                <Layers3 className="size-4" />
-                Galeria do projeto
+            )}
+            {project.stack.length > 0 && (
+              <div>
+                <dt>Tecnologias</dt>
+                <dd>{project.stack.join(" · ")}</dd>
               </div>
-              <div className="mt-5">
-                <ProjectGallery images={images} title={project.title} />
-              </div>
-            </article>
-
-            <Stagger className="grid gap-4 md:grid-cols-2">
-              <StaggerItem>
-                <article className="surface-panel rounded-[1.7rem] p-6">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Tecnologias</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.stack.map((item) => (
-                      <Badge key={item} variant="muted">
-                        {item}
-                      </Badge>
-                    ))}
-                  </div>
-                </article>
-              </StaggerItem>
-
-              <StaggerItem>
-                <article className="surface-panel rounded-[1.7rem] p-6">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Objetivo</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.tags.map((item) => (
-                      <Badge key={item}>{item}</Badge>
-                    ))}
-                  </div>
-                </article>
-              </StaggerItem>
-            </Stagger>
-          </section>
+            )}
+          </dl>
         </div>
-      </Reveal>
+      </header>
 
-      <Reveal className="mx-auto max-w-6xl px-4 py-16 md:py-20" y={18}>
-        <FinalCta
-          eyebrow="Continuidade"
-          title={
+      <div className="study-wrap study-reading">
+        <aside className="study-contents">
+          <nav aria-label="Seções deste projeto">
+            <span className="study-label">Nesta página</span>
+            {story && (
+              <>
+                <a href="#desafio">O desafio</a>
+                <a href="#decisoes">As decisões</a>
+                <a href="#interface">Por dentro da interface</a>
+              </>
+            )}
+            <a href="#entrega">{legacy ? "O escopo" : "A entrega"}</a>
+            {story && <a href="#implementacao">Implementação</a>}
+          </nav>
+        </aside>
+
+        <div className="study-copy">
+          {story && (
             <>
-              Quer a mesma lógica de execução em <span className="text-white/90">um cenário diferente</span>?
+              <section id="desafio" className="study-chapter study-opening">
+                <p className="study-label">O desafio</p>
+                <h2>{story.question}</h2>
+                <p>{story.challenge}</p>
+              </section>
+              <section id="decisoes" className="study-chapter">
+                <h2 className="study-section-title">As decisões</h2>
+                <div className="study-decisions">
+                  {story.decisions.map((decision) => (
+                    <div key={decision.title} className="study-decision">
+                      <ArrowDownRight
+                        size={24}
+                        strokeWidth={1.4}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <h3>{decision.title}</h3>
+                        <p>{decision.detail}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
             </>
-          }
-          description="Cada projeto nasce de um contexto diferente, mas a base continua a mesma: clareza, percepção premium e construção sólida."
-          primaryHref="/contact"
-          primaryLabel="Solicitar proposta"
-          secondaryHref="/projects"
-          secondaryLabel="Explorar mais projetos"
-          proofs={["Direção estratégica", "Design premium", "Código robusto"]}
-        />
-      </Reveal>
-    </div>
+          )}
+          {story && (
+            <InterfaceTour
+              slug={slug}
+              src={story.screen.src}
+              title={project.title}
+            />
+          )}
+          <section id="entrega" className="study-chapter">
+            <h2 className="study-section-title">
+              {legacy ? "O escopo" : "O que foi entregue"}
+            </h2>
+            {project.fullDescription
+              .split(/\n\s*\n/)
+              .filter(Boolean)
+              .map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            {story && (
+              <ol className="study-flow" aria-label="Fluxo do produto">
+                {story.workflow.map((step) => (
+                  <li key={step.title}>
+                    <span>{step.title}</span>
+                    <p>{step.detail}</p>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+          {story && (
+            <section id="implementacao" className="study-chapter">
+              <h2 className="study-section-title">Implementação</h2>
+              <p>{story.implementation}</p>
+            </section>
+          )}
+          <Link href="/contact" className="study-link study-contact">
+            Conversar sobre este projeto{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
+      {next && next.slug !== slug && (
+        <Link href={`/projects/${next.slug}`} className="study-next">
+          <div className="study-wrap">
+            <span className="study-label">Próximo projeto</span>
+            <div>
+              <strong>{next.title}</strong>
+              <ArrowRight size={64} strokeWidth={1.1} aria-hidden="true" />
+            </div>
+          </div>
+        </Link>
+      )}
+    </article>
   );
 }

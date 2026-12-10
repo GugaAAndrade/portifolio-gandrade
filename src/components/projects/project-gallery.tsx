@@ -1,111 +1,179 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import Image from "next/image";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+export function ProjectGallery({
+  images,
+  title,
+  captions = {},
+}: {
+  images: string[];
+  title: string;
+  captions?: Record<string, string>;
+}) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const visible = images.filter((src) => !failed.includes(src));
+  const [viewport, carousel] = useEmblaCarousel({
+    loop: visible.length > 1,
+    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+  });
+  const [selected, setSelected] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const current = Math.min(selected, visible.length - 1);
+  const activeSrc = visible[current];
 
-export function ProjectGallery({ images, title }: { images: string[]; title: string }) {
-  const [mainRef, mainApi] = useEmblaCarousel({ loop: true, align: "start" });
-  const [selected, setSelected] = React.useState(0);
+  function removeFailed(src: string) {
+    setFailed((previous) =>
+      previous.includes(src) ? previous : [...previous, src],
+    );
+  }
 
-  React.useEffect(() => {
-    if (!mainApi) return;
-
-    const onSelect = () => setSelected(mainApi.selectedScrollSnap());
-    mainApi.on("select", onSelect);
-    onSelect();
-
+  useEffect(() => {
+    if (!carousel) return;
+    const onSelect = () => setSelected(carousel.selectedScrollSnap());
+    carousel.on("select", onSelect).on("reInit", onSelect);
     return () => {
-      mainApi.off("select", onSelect);
+      carousel.off("select", onSelect).off("reInit", onSelect);
     };
-  }, [mainApi]);
+  }, [carousel]);
 
-  if (!images.length) {
+  if (!activeSrc) return null;
+
+  function controls() {
+    if (visible.length < 2) return null;
     return (
-      <div className="aspect-[16/10] w-full rounded-[24px] border border-border/60 bg-gradient-to-br from-[hsl(var(--brand-to)/0.2)] to-background" />
+      <div className="study-gallery-controls">
+        <button
+          type="button"
+          onClick={() => carousel?.scrollPrev()}
+          aria-label="Imagem anterior"
+        >
+          <ArrowLeft size={17} />
+        </button>
+        <span aria-live="polite">
+          {current + 1} / {visible.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => carousel?.scrollNext()}
+          aria-label="Próxima imagem"
+        >
+          <ArrowRight size={17} />
+        </button>
+      </div>
     );
   }
 
   return (
-    <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-[24px] border border-border/60 bg-background/70" ref={mainRef}>
-        <div className="flex">
-          {images.map((src, index) => (
-            <div key={`${src}-${index}`} className="relative min-w-0 flex-[0_0_100%]">
-              <div className="relative aspect-[16/10] w-full">
+    <figure className="study-gallery" aria-label={`Galeria de ${title}`}>
+      <div className="study-frame">
+        <div ref={viewport} className="study-viewport">
+          <div className="study-track">
+            {visible.map((src, index) => (
+              <div key={src} className="study-slide">
                 <Image
+                  onError={() => removeFailed(src)}
                   src={src}
-                  alt={`${title} — imagem ${index + 1}`}
+                  alt={captions[src] || `${title}, imagem ${index + 1}`}
                   fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 70vw"
+                  sizes="(max-width: 820px) 92vw, 54vw"
+                  priority={index === 0}
+                  unoptimized={/^https?:/i.test(src)}
                 />
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
+        <button
+          className="study-enlarge"
+          type="button"
+          aria-label="Ampliar imagem"
+          onClick={() => {
+            dialog.current?.showModal();
+            setExpanded(true);
+          }}
+        >
+          <Maximize2 size={16} aria-hidden="true" />
+        </button>
+      </div>
+      <figcaption>
+        <span>{captions[activeSrc] || title}</span>
+        {controls()}
+      </figcaption>
+      {visible.length > 1 && (
+        <div
+          className="study-thumbnails"
+          role="group"
+          aria-label="Selecionar imagem"
+        >
+          {visible.map((src, index) => (
+            <button
+              key={src}
+              type="button"
+              aria-pressed={current === index}
+              aria-label={`Ver imagem ${index + 1}`}
+              onClick={() => carousel?.scrollTo(index)}
+            >
+              <Image
+                src={src}
+                fill
+                sizes="50px"
+                alt=""
+                unoptimized={/^https?:/i.test(src)}
+              />
+            </button>
           ))}
         </div>
-
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-3">
-          <Button
-            type="button"
-            variant="secondary"
-            size="icon"
-            className="pointer-events-auto h-11 w-11 border border-white/20 bg-background/65 backdrop-blur-sm"
-            onClick={() => mainApi?.scrollPrev()}
-            aria-label="Imagem anterior"
-          >
-            <ChevronLeft />
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="icon"
-            className="pointer-events-auto h-11 w-11 border border-white/20 bg-background/65 backdrop-blur-sm"
-            onClick={() => mainApi?.scrollNext()}
-            aria-label="Próxima imagem"
-          >
-            <ChevronRight />
-          </Button>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between">
-        <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-          Frame {selected + 1} / {images.length}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-        {images.map((src, index) => {
-          const active = index === selected;
-          return (
+      )}
+      <dialog
+        className="study-dialog"
+        ref={dialog}
+        aria-label={`Imagem ampliada de ${title}`}
+        onClose={() => setExpanded(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            carousel?.scrollPrev();
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            carousel?.scrollNext();
+          }
+        }}
+      >
+        {expanded && (
+          <div className="study-dialog-shell">
             <button
-              key={`thumb-${src}-${index}`}
+              className="study-dismiss"
               type="button"
-              onClick={() => mainApi?.scrollTo(index)}
-              aria-label={`Ver miniatura ${index + 1}`}
-              className={`relative overflow-hidden rounded-xl border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                active
-                  ? "border-[hsl(var(--brand-to))]"
-                  : "border-border/60 hover:border-[hsl(var(--brand-to)/0.45)]"
-              }`}
+              onClick={() => dialog.current?.close()}
+              aria-label="Fechar imagem ampliada"
             >
-              <div className="relative aspect-[4/3] w-full">
-                <Image
-                  src={src}
-                  alt={`${title} miniatura ${index + 1}`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 20vw, 12vw"
-                />
-              </div>
+              <X size={20} />
             </button>
-          );
-        })}
-      </div>
-    </div>
+            <div className="study-lightbox-image">
+              <Image
+                src={activeSrc}
+                alt={captions[activeSrc] || title}
+                fill
+                sizes="95vw"
+                unoptimized={/^https?:/i.test(activeSrc)}
+              />
+            </div>
+            <div className="study-dialog-caption">
+              <span>{captions[activeSrc] || title}</span>
+              {controls()}
+            </div>
+          </div>
+        )}
+      </dialog>
+    </figure>
   );
 }

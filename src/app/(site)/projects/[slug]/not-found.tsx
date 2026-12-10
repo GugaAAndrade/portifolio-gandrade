@@ -1,32 +1,16 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import "./case-study.css";
 
-import { Button } from "@/components/ui/button";
-
-export default function ProjectNotFoundPage() {
+export default function ProjectNotFound() {
   return (
-    <div className="relative overflow-hidden pb-16">
-      <div className="pointer-events-none absolute inset-0 -z-10 soft-vignette" />
-      <div className="mx-auto max-w-6xl px-4 py-14">
-        <div className="border border-border/70 bg-card p-6 md:p-8">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            Projeto não encontrado
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-            Este projeto não está disponível.
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
-            Esse link pode ter mudado ou o projeto pode ter sido removido. Veja
-            outros projetos disponíveis.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="premium">
-              <Link href="/projects">Ver projetos</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/contact">Falar comigo</Link>
-            </Button>
-          </div>
-        </div>
+    <div className="study study-state">
+      <div className="study-wrap">
+        <p className="study-label">Erro 404</p>
+        <h1>Projeto não encontrado.</h1>
+        <Link className="study-back" href="/projects">
+          <ArrowLeft size={16} /> Ver todos os projetos
+        </Link>
       </div>
     </div>
   );

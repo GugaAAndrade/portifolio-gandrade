@@ -1,33 +1,19 @@
 import Link from "next/link";
-
-import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import "@/components/projects/inner-pages.css";
 
 export default function NotFoundPage() {
   return (
-    <div className="relative overflow-hidden pb-16">
-      <div className="pointer-events-none absolute inset-0 -z-10 soft-vignette" />
-      <div className="mx-auto max-w-6xl px-4 py-14">
-        <div className="border border-border/70 bg-card p-6 md:p-8">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            Página não encontrada
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-            Esta página não existe.
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
-            O endereço pode estar incorreto ou o conteúdo foi movido. Você pode
-            voltar para a home ou navegar pelos projetos.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="premium">
-              <Link href="/">Ir para a home</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/projects">Ver projetos</Link>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section className="inner-wrap state-page">
+      <p className="folio-meta">Erro 404</p>
+      <h1 className="inner-title">
+        Página não
+        <br />
+        <em>encontrada.</em>
+      </h1>
+      <Link className="inner-button" href="/">
+        <ArrowLeft size={16} /> Voltar ao início
+      </Link>
+    </section>
   );
 }

@@ -1,12 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import * as React from "react";
 
 import { ProjectCard } from "@/components/projects/project-card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import type { Project } from "@/types/project";
 
 function normalizeToken(value: string) {
@@ -45,7 +42,9 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const filtered = React.useMemo(() => {
     const q = normalizeToken(query);
     return projects.filter((project) => {
-      const byTag = !activeTag || project.tags.some((tag) => normalizeToken(tag) === activeTag);
+      const byTag =
+        !activeTag ||
+        project.tags.some((tag) => normalizeToken(tag) === activeTag);
       const byQuery =
         !q ||
         normalizeToken(project.title).includes(q) ||
@@ -56,97 +55,110 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
     });
   }, [projects, query, activeTag]);
 
-  const activeTagLabel = activeTag ? tags.find((tag) => tag.key === activeTag)?.label ?? null : null;
+  const hasFilters = Boolean(activeTag || query.trim());
+  const visibleTags = tags.slice(0, 4);
+  const otherTags = tags.slice(4);
+  function clearFilters() {
+    setQuery("");
+    setActiveTag(null);
+  }
 
   return (
-    <div>
-      <div className="surface-panel rounded-[1.9rem] p-5 md:p-6">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,360px)_1fr] lg:items-center">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar por nome, tecnologia ou tag"
-              className="h-12 rounded-full border-border/60 bg-background/40 pl-9"
-            />
-          </div>
-
-          <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1">
-            <Button
+    <section className="archive" aria-label="Catálogo de projetos">
+      <div className="archive-tools">
+        <label className="archive-search">
+          <Search size={19} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            aria-label="Buscar projetos por nome, tecnologia ou categoria"
+            placeholder="Buscar por nome ou tecnologia"
+          />
+        </label>
+        {tags.length > 0 && (
+          <div
+            className="archive-filters"
+            role="group"
+            aria-label="Filtrar por categoria"
+          >
+            <button
               type="button"
-              size="sm"
-              className="min-h-10 shrink-0 rounded-full px-4"
-              variant={activeTag ? "outline" : "secondary"}
+              aria-pressed={!activeTag}
               onClick={() => setActiveTag(null)}
             >
-              Todos
-              <span className="ml-1 rounded-full bg-foreground/10 px-2 py-0.5 text-[10px]">
-                {projects.length}
-              </span>
-            </Button>
-
-            {tags.slice(0, 16).map((tag) => {
-              const active = activeTag === tag.key;
-              return (
-                <button
-                  key={tag.key}
-                  type="button"
-                  onClick={() => setActiveTag(active ? null : tag.key)}
-                  className={`shrink-0 rounded-full border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                    active
-                      ? "border-[hsl(var(--brand-to)/0.42)] bg-[hsl(var(--brand-to)/0.08)] text-white"
-                      : "border-border/60 bg-background/25 text-muted-foreground hover:border-border/80 hover:text-white"
-                  }`}
-                >
-                  {tag.label}
-                  <span className="ml-1.5 rounded-full bg-foreground/10 px-1.5 py-0.5 text-[10px]">
-                    {tag.count}
-                  </span>
-                </button>
-              );
-            })}
-
-            {(activeTag || query.trim()) && (
-              <Button
+              Todos <small>{projects.length}</small>
+            </button>
+            {visibleTags.map((tag) => (
+              <button
+                key={tag.key}
                 type="button"
-                variant="ghost"
-                size="sm"
-                className="min-h-10 shrink-0"
-                onClick={() => {
-                  setQuery("");
-                  setActiveTag(null);
-                }}
+                aria-pressed={activeTag === tag.key}
+                onClick={() =>
+                  setActiveTag((active) =>
+                    active === tag.key ? null : tag.key,
+                  )
+                }
               >
-                Limpar <X className="ml-1 size-4" />
-              </Button>
+                {tag.label} <small>{tag.count}</small>
+              </button>
+            ))}
+            {otherTags.length > 0 && (
+              <label className="archive-other">
+                <select
+                  aria-label="Outras categorias"
+                  value={
+                    otherTags.some((tag) => tag.key === activeTag)
+                      ? (activeTag ?? "")
+                      : ""
+                  }
+                  onChange={(event) => setActiveTag(event.target.value || null)}
+                >
+                  <option value="">Outras categorias</option>
+                  {otherTags.map((tag) => (
+                    <option value={tag.key} key={tag.key}>
+                      {tag.label} ({tag.count})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={13} aria-hidden="true" />
+              </label>
             )}
           </div>
-        </div>
+        )}
       </div>
-
-      <div className="mt-5 text-sm text-muted-foreground">
-        {filtered.length} projeto(s)
-        {activeTagLabel ? ` • filtro: ${activeTagLabel}` : ""}
+      <div className="archive-results">
+        <p className="inner-meta" role="status">
+          {filtered.length} {filtered.length === 1 ? "projeto" : "projetos"}
+          {activeTag && (
+            <> em {tags.find((tag) => tag.key === activeTag)?.label}</>
+          )}
+        </p>
+        {hasFilters && (
+          <button
+            type="button"
+            className="archive-clear"
+            onClick={clearFilters}
+          >
+            Limpar filtros <X size={14} aria-hidden="true" />
+          </button>
+        )}
       </div>
-
-      <AnimatePresence mode="popLayout">
-        <motion.div layout className="mt-5 grid auto-rows-fr grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {filtered.length > 0 ? (
+        <ul className="archive-list">
           {filtered.map((project) => (
-            <motion.div
-              key={project.slug}
-              layout
-              className="h-full"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 14 }}
-              transition={{ duration: 0.24, ease: "easeOut" }}
-            >
+            <li key={project.slug}>
               <ProjectCard project={project} />
-            </motion.div>
+            </li>
           ))}
-        </motion.div>
-      </AnimatePresence>
-    </div>
+        </ul>
+      ) : (
+        <p className="archive-empty">
+          {hasFilters
+            ? "Nenhum projeto por aqui com essa busca."
+            : "Ainda não há projetos publicados."}
+        </p>
+      )}
+    </section>
   );
 }

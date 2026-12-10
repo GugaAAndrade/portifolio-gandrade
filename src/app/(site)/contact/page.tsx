@@ -1,77 +1,134 @@
+import {
+  ArrowUpRight,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Plus,
+} from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { ContactForm } from "@/components/contact/contact-form";
-import { Reveal } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
+import "@/components/projects/inner-pages.css";
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: "Solicite seu projeto de site, landing page ou sistema sob medida com escopo claro e direção técnica.",
+  description:
+    "Entre em contato com Gustavo Andrade para conversar sobre sites, sistemas e oportunidades.",
+  alternates: { canonical: "/contact" },
 };
+
+const channels = [
+  {
+    title: "E-mail",
+    label: "dev.gustavo.contato@gmail.com",
+    href: "mailto:dev.gustavo.contato@gmail.com",
+    Icon: Mail,
+  },
+  {
+    title: "WhatsApp",
+    label: "Conversar pelo WhatsApp",
+    href: "https://wa.me/5579999191125",
+    Icon: MessageCircle,
+  },
+  {
+    title: "Instagram",
+    label: "@guga_andrade__",
+    href: "https://instagram.com/guga_andrade__",
+    Icon: Instagram,
+  },
+];
+
+const questions = [
+  {
+    title: "Quanto tempo leva um projeto?",
+    answer:
+      "Uma landing page costuma levar de 7 a 15 dias úteis. Para um site completo, a estimativa é de 3 a 6 semanas. Nos sistemas, o prazo depende dos fluxos, das integrações e das regras de negócio.",
+  },
+  {
+    title: "Como funciona a contratação?",
+    answer:
+      "Primeiro conversamos sobre o objetivo e as prioridades. Depois envio uma proposta com o escopo, o cronograma, as entregas e o pagamento dividido por etapas.",
+  },
+  {
+    title: "Você acompanha depois do lançamento?",
+    answer:
+      "Sim. Podemos combinar manutenção, ajustes de interface, integrações e a evolução das funcionalidades depois da entrega.",
+  },
+];
 
 export default function ContactPage() {
   return (
-    <div className="relative overflow-hidden pb-16 pt-[84px]">
-      <div className="pointer-events-none absolute inset-0 -z-10 soft-vignette" />
-      <div className="pointer-events-none absolute inset-0 -z-10 story-grid opacity-20" />
-
-      <section className="relative overflow-hidden border-b border-border/50">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(80%_100%_at_50%_0%,hsl(var(--brand-to)/0.18),transparent_60%)]" />
-
-        <Reveal className="mx-auto max-w-6xl px-4 pb-14 pt-14 md:pb-18 md:pt-18" y={18}>
-          <SectionHeading
-            eyebrow="Contato"
-            align="left"
-            className="max-w-4xl"
-            title={
-              <>
-                Vamos estruturar seu <span className="text-[hsl(var(--brand-to))]">próximo projeto digital</span>.
-              </>
-            }
-            description="Envie o briefing e receba uma leitura objetiva de escopo, prioridade e próximos passos."
-          />
-        </Reveal>
-      </section>
-
-      <Reveal className="mx-auto mt-8 max-w-6xl px-4" y={16}>
-        <section>
-          <div className="surface-featured rounded-[2rem] p-6 md:p-8">
-            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div className="portfolio-inner">
+      <div className="inner-wrap">
+        <div className="contact-layout">
+          <header className="contact-intro">
+            <p className="inner-kicker">
+              <span aria-hidden="true" /> Contato
+            </p>
+            <h1 className="inner-title">
+              Vamos
+              <br />
+              <em>conversar?</em>
+            </h1>
+            <p className="contact-note">
+              Tem um projeto em mente, uma vaga aberta ou uma pergunta sobre o
+              meu trabalho? Pode me escrever.
+            </p>
+            <div className="contact-signature">
+              <div className="contact-portrait">
+                <Image
+                  src="/profile/gustavo-hero.webp"
+                  width={64}
+                  height={64}
+                  alt=""
+                />
+              </div>
               <div>
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[hsl(var(--brand-to))]">Briefing</p>
-                <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-                  Um briefing claro acelera escopo, proposta e execução.
-                </h2>
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
-                  Você envia contexto e prioridade. Eu organizo a leitura do cenário e devolvo uma direção objetiva para o projeto.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground lg:justify-end">
-                <span className="rounded-full border border-border/70 bg-background/20 px-3 py-2">Retorno em até 24h</span>
-                <span className="rounded-full border border-border/70 bg-background/20 px-3 py-2">Escopo antes da proposta</span>
-                <span className="rounded-full border border-border/70 bg-background/20 px-3 py-2">Processo direto</span>
+                <strong>Gustavo Andrade</strong>
+                <span>
+                  <MapPin size={12} aria-hidden="true" /> Aracaju, Sergipe
+                </span>
               </div>
             </div>
-
-            <div className="mt-8 grid gap-4 border-t border-border/60 pt-6 md:grid-cols-3">
-              {[
-                "1. Você envia contexto, objetivo e prazo.",
-                "2. Eu avalio cenário, prioridade e direção.",
-                "3. Você recebe próximos passos com clareza.",
-              ].map((item) => (
-                <p key={item} className="text-sm leading-6 text-muted-foreground">
-                  {item}
-                </p>
+            <address className="contact-address">
+              {channels.map(({ title, label, href, Icon }) => (
+                <a
+                  key={title}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noreferrer" : undefined}
+                >
+                  <span className="contact-channel-icon">
+                    <Icon size={17} aria-hidden="true" />
+                  </span>
+                  <span className="contact-channel-label">
+                    <small>{title}</small>
+                    <span>{label}</span>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
               ))}
-            </div>
-
-            <div className="mt-8">
-              <ContactForm />
-            </div>
+            </address>
+          </header>
+          <ContactForm />
+        </div>
+        <section className="contact-questions">
+          <h2>Prazos e proposta</h2>
+          <div>
+            {questions.map(({ title, answer }) => (
+              <details key={title}>
+                <summary>
+                  {title}
+                  <Plus size={19} aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
           </div>
         </section>
-      </Reveal>
+      </div>
     </div>
   );
 }
