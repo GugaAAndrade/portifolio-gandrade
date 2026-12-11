@@ -398,32 +398,20 @@ export const education = {
 };
 
 export const certifications = [
-  { title: "Next.js", issuer: "Rocketseat", date: "mar 2026" },
-  { title: "Next.js — Pet Shop", issuer: "Rocketseat", date: "jan 2026" },
-  { title: "Arquitetura de Software e Padrão MVC", issuer: "Rocketseat", date: "dez 2025" },
-  { title: "Design de código", issuer: "Rocketseat", date: "dez 2025" },
-  { title: "Explorando o framework Flask", issuer: "Rocketseat", date: "ago 2025" },
-  { title: "Fundamentos do Next.js", issuer: "Rocketseat", date: "jun 2025" },
-  { title: "Fundamentos de C#", issuer: "Rocketseat", date: "2025" },
-  { title: "Fundamentos do React.js", issuer: "Rocketseat", date: "2025" },
-  { title: "Fundamentos da Cultura DevOps", issuer: "Rocketseat", date: "2025" },
   {
     title: "Essentials Automation 2024",
     issuer: "Automation Anywhere",
     date: "mai 2025",
     highlight: true,
   },
+  { title: "Next.js", issuer: "Rocketseat", date: "mar 2026" },
+  { title: "Arquitetura de Software e Padrão MVC", issuer: "Rocketseat", date: "dez 2025" },
+  { title: "Design de código", issuer: "Rocketseat", date: "dez 2025" },
+  { title: "Fundamentos da Cultura DevOps", issuer: "Rocketseat", date: "2025" },
+  { title: "Fundamentos de C#", issuer: "Rocketseat", date: "2025" },
   { title: "Fundamentos do Spring Boot", issuer: "Rocketseat", date: "fev 2025" },
   { title: "Fundamentos de Java", issuer: "Rocketseat", date: "fev 2025" },
-  {
-    title: "Mentor dos Cursos de TI 2023.2",
-    issuer: "Universidade Tiradentes",
-    date: "dez 2023",
-  },
   { title: "Curso de Python 3 Avançado", issuer: "Udemy", date: "fev 2024" },
-  { title: "Python 3 — Mundo 3", issuer: "Curso em Vídeo", date: "fev 2024" },
-  { title: "Python 3 — Mundo 2", issuer: "Curso em Vídeo", date: "fev 2024" },
-  { title: "Python 3 — Mundo 1", issuer: "Curso em Vídeo", date: "mar 2021" },
 ];
 
 export type StackItem = { name: string; where: string; tag?: string };
