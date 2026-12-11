@@ -17,6 +17,7 @@ import { LiveIndex } from "@/components/home/live-index";
 import {
   certifications,
   education,
+  languages,
   hackathons,
   liveProjects,
   profile,
@@ -393,6 +394,14 @@ export function Education() {
               <strong>{education.course}</strong>
               <span>{education.school}</span>
               <small>{education.period} · concluído</small>
+            </div>
+            <div className="hm-edu-card hm-edu-langs">
+              <strong>Idiomas</strong>
+              {languages.map((lang) => (
+                <span key={lang.name}>
+                  {lang.name} · {lang.level}
+                </span>
+              ))}
             </div>
           </div>
           <ul className="hm-certs">

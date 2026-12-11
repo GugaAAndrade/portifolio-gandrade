@@ -68,7 +68,7 @@ export default async function HomePage() {
         <div className="hm-wrap">
           <SectionLabel index="03" label="Trajetória" />
           <h2 className="hm-h2 hm-h2-spaced" data-reveal>
-            Do BaneseLabs às APIs da CASSE:{" "}
+            De trainee no BaneseLabs a freelancer com IA:{" "}
             <em>automatizando processos e integrando sistemas.</em>
           </h2>
           <div data-reveal>

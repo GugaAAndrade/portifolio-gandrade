@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Briefcase, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Briefcase, GraduationCap, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { TimelineItem, TimelineKind } from "@/lib/data/profile";
@@ -12,11 +12,14 @@ const monthNames = [
 
 const kinds: Record<TimelineKind, { label: string; icon: typeof Briefcase }> = {
   trabalho: { label: "Experiência", icon: Briefcase },
+  freelance: { label: "Freelancer", icon: Sparkles },
   mentoria: { label: "Mentoria", icon: GraduationCap },
 };
 
 function period(item: TimelineItem) {
-  const from = `${monthNames[item.start[1] - 1]} ${item.start[0]}`;
+  const from = item.yearOnly
+    ? `${item.start[0]}`
+    : `${monthNames[item.start[1] - 1]} ${item.start[0]}`;
   if (item.current) return `${from} — hoje`;
   if (!item.end) return from;
   return `${from} — ${monthNames[item.end[1] - 1]} ${item.end[0]}`;

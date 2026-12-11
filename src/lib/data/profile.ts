@@ -279,7 +279,7 @@ export const publicRepos = [
   },
 ];
 
-export type TimelineKind = "trabalho" | "mentoria";
+export type TimelineKind = "trabalho" | "freelance" | "mentoria";
 
 export type TimelineItem = {
   slug: string;
@@ -289,6 +289,8 @@ export type TimelineItem = {
   start: [number, number]; // ano e mês (1-12)
   end?: [number, number];
   current?: boolean;
+  /** Mostra só o ano de início, quando o mês não é conhecido. */
+  yearOnly?: boolean;
   where: string;
   bullets: string[];
   link?: string;
@@ -296,46 +298,76 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
+    slug: "freelance-ia",
+    title: "Desenvolvimento de Soluções e Integrações com IA",
+    org: "Freelancer",
+    kind: "freelance",
+    start: [2026, 1],
+    current: true,
+    yearOnly: true,
+    where: "Projetos sob demanda para clientes",
+    bullets: [
+      "Desenvolvo soluções sob medida com inteligência artificial e integro ferramentas de IA em sites, sistemas e processos de trabalho.",
+      "Crio automações que reduzem tarefas manuais e aumentam a produtividade dos clientes.",
+      "Conduzo o projeto inteiro: levantamento das necessidades, planejamento, execução e suporte depois da entrega.",
+    ],
+  },
+  {
     slug: "casse",
-    title: "Software Engineer II",
+    title: "Analista de Desenvolvimento e Sistemas",
     org: "CASSE",
     kind: "trabalho",
     start: [2025, 2],
     end: [2025, 9],
     where: "Caixa de Assistência dos Empregados do Banese · Aracaju, presencial",
     bullets: [
-      "Projetei e desenvolvi APIs em Java e C#, integrando os sistemas de negócio da instituição.",
-      "Construí automações em Python que reduziram trabalho manual e aumentaram a precisão dos processos.",
-      "Usei SQL para análise, validação de dados e otimização de desempenho dos sistemas.",
-      "Trabalhei com times de outras áreas e ajudei a elevar os padrões de código e boas práticas.",
+      "Desenvolvi e mantive APIs REST em Java com Spring Boot e em C#, com endpoints, validações e integrações entre sistemas corporativos.",
+      "Construí automações em Python para otimizar processos internos e usei SQL em consultas, análises e validações de dados.",
+      "Participei do levantamento de requisitos com as áreas de negócio e acompanhei as demandas com metodologias ágeis.",
+      "Dei suporte à infraestrutura de TI: chamados, acessos, equipamentos, monitoramento de sistemas e documentação técnica.",
     ],
   },
   {
-    slug: "banese-rpa-2",
-    title: "Software Engineer II · RPA",
+    slug: "banese-pleno",
+    title: "Programador de Sistemas Pleno",
     org: "Banese",
     kind: "trabalho",
     start: [2024, 3],
     end: [2025, 2],
     where: "Banco do Estado de Sergipe · Aracaju, presencial",
     bullets: [
-      "Foco em automação de processos, otimizando fluxos e aumentando a eficiência operacional.",
-      "Desenvolvi e mantive robôs de RPA que reduziram esforço manual e erros.",
-      "Resolvi desafios técnicos junto ao time e melhorei continuamente a qualidade do código.",
+      "Desenvolvi automações de alta complexidade, definindo arquitetura, estrutura e padrões das soluções.",
+      "Criei integrações com APIs, sistemas corporativos, bancos de dados e ferramentas de inteligência artificial.",
+      "Implantei, monitorei e sustentei robôs em produção, resolvendo incidentes críticos.",
+      "Revisei código e dei apoio técnico a trainees e juniores, além de apresentar soluções e resultados às áreas de negócio.",
     ],
   },
   {
-    slug: "banese-rpa-1",
-    title: "Software Engineer · RPA",
+    slug: "banese-junior",
+    title: "Programador de Sistemas Júnior",
+    org: "Banese",
+    kind: "trabalho",
+    start: [2023, 9],
+    end: [2024, 3],
+    where: "Banco do Estado de Sergipe · Aracaju, presencial",
+    bullets: [
+      "Desenvolvi automações de média complexidade a partir do mapeamento de processos do banco.",
+      "Integrei robôs com sistemas, planilhas, bancos de dados, e-mails e aplicações web.",
+      "Fiz testes unitários e integrados, acompanhei a homologação e mantive robôs em produção.",
+    ],
+  },
+  {
+    slug: "banese-trainee",
+    title: "Programador de Sistemas Trainee",
     org: "Banese · BaneseLabs",
     kind: "trabalho",
     start: [2023, 2],
-    end: [2024, 2],
-    where: "Programa de formação em desenvolvimento do Banese",
+    end: [2023, 9],
+    where: "BaneseLabs, programa de formação em desenvolvimento do Banese",
     bullets: [
-      "Fui selecionado para o BaneseLabs, programa de formação em desenvolvimento de software.",
-      "Ganhei experiência prática com Python, aplicando boas práticas e padrões de código.",
-      "Desenvolvi soluções de RPA para automatizar processos do banco.",
+      "Fui selecionado para o BaneseLabs e comecei apoiando o desenvolvimento de automações para tarefas repetitivas.",
+      "Mapeei processos com as áreas envolvidas, documentei soluções e testei os robôs.",
+      "Monitorei robôs em produção e ajudei na correção de incidentes.",
     ],
   },
   {
@@ -354,6 +386,11 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
+export const languages = [
+  { name: "Português", level: "nativo" },
+  { name: "Inglês", level: "intermediário" },
+];
+
 export const education = {
   course: "Bacharelado em Ciência da Computação",
   school: "Universidade Tiradentes (Unit)",
@@ -367,6 +404,9 @@ export const certifications = [
   { title: "Design de código", issuer: "Rocketseat", date: "dez 2025" },
   { title: "Explorando o framework Flask", issuer: "Rocketseat", date: "ago 2025" },
   { title: "Fundamentos do Next.js", issuer: "Rocketseat", date: "jun 2025" },
+  { title: "Fundamentos de C#", issuer: "Rocketseat", date: "2025" },
+  { title: "Fundamentos do React.js", issuer: "Rocketseat", date: "2025" },
+  { title: "Fundamentos da Cultura DevOps", issuer: "Rocketseat", date: "2025" },
   {
     title: "Essentials Automation 2024",
     issuer: "Automation Anywhere",
@@ -380,6 +420,10 @@ export const certifications = [
     issuer: "Universidade Tiradentes",
     date: "dez 2023",
   },
+  { title: "Curso de Python 3 Avançado", issuer: "Udemy", date: "fev 2024" },
+  { title: "Python 3 — Mundo 3", issuer: "Curso em Vídeo", date: "fev 2024" },
+  { title: "Python 3 — Mundo 2", issuer: "Curso em Vídeo", date: "fev 2024" },
+  { title: "Python 3 — Mundo 1", issuer: "Curso em Vídeo", date: "mar 2021" },
 ];
 
 export type StackItem = { name: string; where: string; tag?: string };
@@ -445,6 +489,11 @@ export const stackGroups: StackGroup[] = [
       { name: "Mercado Pago", where: "Pix e maquininha Point no totem do FastPhoto." },
       { name: "Socket.IO", where: "Servidor conversando com a cabine de impressão." },
       { name: "APIs REST", where: "Integrações entre sistemas, serviços e hardware." },
+      {
+        name: "Integrações com IA",
+        where: "IA em sites, sistemas e robôs: no Banese e nos projetos como freelancer.",
+        tag: "principal",
+      },
     ],
   },
   {
@@ -457,7 +506,7 @@ export const stackGroups: StackGroup[] = [
       { name: "Docker", where: "Parte da stack de infraestrutura do dia a dia." },
       { name: "Zod", where: "Validação de formulários e APIs deste site." },
       { name: "Flask", where: "APIs de estudo, como a Daily Diet API.", tag: "estudo" },
-      { name: "Spring Boot", where: "Formação na Rocketseat.", tag: "estudo" },
+      { name: "Spring Boot", where: "APIs REST em Java na CASSE." },
     ],
   },
 ];
