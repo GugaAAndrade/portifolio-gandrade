@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  redirects: async () => [
+    {
+      source: "/projects/stockfy",
+      destination: "/projects/estoqueria",
+      permanent: true,
+    },
+  ],
   images: {
     remotePatterns: [
       // Supabase Storage public URLs:

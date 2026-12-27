@@ -1,6 +1,60 @@
 import type { Project } from "@/types/project";
 
+// Old database entries replaced by a project that changed its name.
+// The matching redirect lives in next.config.ts.
+export const retiredSlugs = ["stockfy"];
+
+// Shown from the code until they are registered in the database by the seed script.
+export const codeProjects: Project[] = [
+  {
+    title: "Estoqueria",
+    slug: "estoqueria",
+    shortDescription:
+      "Controle de estoque para lojas que vendem produto com cor, tamanho e modelo, com etiquetas e aviso de reposição.",
+    fullDescription:
+      "Na Estoqueria, cada variação tem código, saldo e histórico próprios. A loja lança entradas, vendas e contagens com leitor USB ou pela câmera do celular, imprime etiquetas e traz os produtos que já estão em uma planilha.\n\nDesenvolvi o produto inteiro: site, aplicativo, regras de estoque, permissões da equipe e cobrança por assinatura. Ele começou como StockFy e foi refeito com nome, visual e códigos novos.",
+    tags: ["Sistemas", "Gestão de estoque"],
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
+    coverImage: "/work/estoqueria.webp",
+    galleryImages: [
+      "/work/screens/estoqueria-painel.webp",
+      "/work/estoqueria-produtos.webp",
+    ],
+    featured: true,
+    createdAt: Date.UTC(2026, 11, 26, 12),
+  },
+  {
+    title: "IdleNav",
+    slug: "idlenav",
+    shortDescription:
+      "Aplicativo para Mac que abre até quatro contas do mesmo jogo de navegador lado a lado, cada uma com o próprio login.",
+    fullDescription:
+      "Cada jogo vira uma pasta com até quatro contas. Elas aparecem em grade, podem ser ocultadas sem fechar e voltam com o login salvo quando o aplicativo abre de novo.\n\nDesenvolvi a interface, o isolamento das sessões e a recuperação automática: uma tela que trava ou perde a conexão tenta voltar sozinha, em intervalos maiores a cada falha.",
+    tags: ["Aplicativos", "Desktop", "Jogos"],
+    stack: ["Electron", "JavaScript", "Node.js"],
+    coverImage: "/work/idlenav-app.webp",
+    galleryImages: [],
+    featured: false,
+    createdAt: Date.UTC(2026, 10, 10, 12),
+  },
+  {
+    title: "CrossPlay",
+    slug: "crossplay",
+    shortDescription:
+      "Aplicativo nativo de Mac que reúne em uma biblioteca os jogos de Windows instalados pela Steam.",
+    fullDescription:
+      "O CrossPlay encontra os jogos instalados no ambiente Windows do Mac, mostra as capas e abre cada um pelo botão Jogar. É um protótipo de uso local e depende de um ambiente de compatibilidade já instalado.\n\nDesenvolvi a interface em SwiftUI e o núcleo em Swift, que lê os arquivos locais da Steam, acompanha a sessão aberta e encerra somente o ambiente certo. Os dois têm testes automatizados.",
+    tags: ["Aplicativos", "Desktop", "Jogos"],
+    stack: ["Swift", "SwiftUI", "Swift Testing"],
+    coverImage: "/work/crossplay-app.webp",
+    galleryImages: [],
+    featured: false,
+    createdAt: Date.UTC(2026, 9, 10, 12),
+  },
+];
+
 export const portfolioProjects: Project[] = [
+  ...codeProjects,
   {
     title: "Footly",
     slug: "footly",
@@ -15,20 +69,6 @@ export const portfolioProjects: Project[] = [
     liveUrl: "https://footly.com.br",
     featured: true,
     createdAt: Date.UTC(2026, 8, 17, 12),
-  },
-  {
-    title: "StockFy",
-    slug: "stockfy",
-    shortDescription:
-      "Sistema de estoque para acompanhar entradas, saídas e saldo de cada variação de produto.",
-    fullDescription:
-      "Uma peça pode ter o mesmo nome e ainda assim ocupar posições diferentes no estoque por causa do tamanho ou da cor. No StockFy, cada variação tem seu próprio saldo e histórico de movimentações.\n\nDesenvolvi o painel de produtos, movimentações e relatórios com Next.js. Cada empresa tem um espaço próprio, convida a equipe e consulta seus dados em um banco PostgreSQL modelado com Prisma.",
-    tags: ["Sistemas", "Gestão de estoque"],
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-    coverImage: "/work/stockfy.webp",
-    galleryImages: [],
-    featured: true,
-    createdAt: Date.UTC(2026, 1, 1, 12),
   },
   {
     title: "NECCUP",

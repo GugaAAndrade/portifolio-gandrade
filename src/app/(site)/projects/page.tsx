@@ -27,7 +27,7 @@ export default async function ProjectsPage() {
       if (!screen) return project;
       return {
         ...project,
-        coverImage: screen.src,
+        coverImage: screen.card ?? screen.src,
         fallbackCoverImage: project.fallbackCoverImage ?? project.coverImage,
       };
     });

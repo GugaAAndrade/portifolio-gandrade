@@ -591,7 +591,7 @@
   --work-glow: 75 117 74;
   --work-scene: url("/work/footly-campo.webp");
 }
-.study[data-project="stockfy"] {
+.study[data-project="estoqueria"] {
   --work-glow: 46 120 127;
 }
 .study[data-project="neccup-system"] {
@@ -610,6 +610,12 @@
 }
 .study[data-project="sporthub"] {
   --work-glow: 135 116 49;
+}
+.study[data-project="idlenav"] {
+  --work-glow: 88 124 62;
+}
+.study[data-project="crossplay"] {
+  --work-glow: 52 132 116;
 }
 .study[data-project="exoplorer"] {
   --work-glow: 84 70 141;

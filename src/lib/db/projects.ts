@@ -2,7 +2,12 @@ import "server-only";
 
 import { cache } from "react";
 import { isValidProjectDoc } from "@/lib/admin/filters";
-import { portfolioProjects, seedProjects } from "@/lib/data/seed";
+import {
+  codeProjects,
+  portfolioProjects,
+  retiredSlugs,
+  seedProjects,
+} from "@/lib/data/seed";
 import { adminDb } from "@/lib/firebase/admin";
 import type { Project } from "@/types/project";
 
@@ -77,10 +82,13 @@ async function readPublished(): Promise<Project[] | null> {
 export const getProjects = cache(async (): Promise<Project[]> => {
   const records = await readPublished();
   const bySlug = new Map(
-    seedProjects.map((project) => [project.slug, project]),
+    [...seedProjects, ...codeProjects].map((project) => [
+      project.slug,
+      project,
+    ]),
   );
   for (const project of records ?? localProjects)
-    bySlug.set(project.slug, project);
+    if (!retiredSlugs.includes(project.slug)) bySlug.set(project.slug, project);
   return [...bySlug.values()].sort((a, b) => b.createdAt - a.createdAt);
 });
 

@@ -125,26 +125,26 @@ export const featuredWorks: FeaturedWork[] = [
       "A confirmação do pagamento libera a impressão. Um agente local em Node.js recebe o trabalho, fala com o driver e devolve o resultado, separando pagamento aprovado de foto impressa.",
   },
   {
-    slug: "stockfy",
-    title: "StockFy",
+    slug: "estoqueria",
+    title: "Estoqueria",
     category: "Gestão & dados",
-    status: "Código aberto",
+    status: "Produto próprio",
     icon: "boxes",
     summary:
-      "Sistema de estoque multiempresa que acompanha entradas, saídas e o saldo de cada variação de produto.",
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-    note: "Código no GitHub.",
+      "Controle de estoque para lojas com cor, tamanho e modelo: código que se explica, etiqueta pronta e aviso antes de faltar.",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
+    note: "Era o StockFy, refeito com novo nome e visual.",
     flowTitle: "Por onde a movimentação passa",
     flow: [
-      { title: "Painel", detail: "Entrada ou saída por SKU" },
-      { title: "Prisma", detail: "Consulta no escopo da empresa" },
-      { title: "PostgreSQL", detail: "Saldo e histórico juntos" },
+      { title: "Balcão", detail: "Leitor USB ou câmera do celular" },
       { title: "Variação", detail: "Saldo próprio por cor e tamanho" },
+      { title: "PostgreSQL", detail: "Saldo e histórico juntos" },
+      { title: "Reposição", detail: "Sugestão de pedido por fornecedor" },
     ],
     problem:
-      "Camiseta preta M e preta G aparecem com o mesmo nome no catálogo. Saber o total de camisetas diz pouco sobre a próxima unidade que dá para vender.",
+      "Camiseta azul M e branca G têm o mesmo nome no catálogo, mas não acabam no mesmo dia. O total de camisetas não diz qual delas pedir agora.",
     solution:
-      "O saldo pertence à variação. A movimentação grava quantidade e autor na mesma transação que atualiza o estoque, e uma saída maior que o saldo é recusada antes de gravar.",
+      "Cada variação tem código, saldo e ritmo de venda próprios. O sistema cruza esse ritmo com o prazo do fornecedor e mostra o que pedir antes de faltar.",
   },
 ];
 
@@ -219,13 +219,15 @@ export const liveProjects: LiveProject[] = [
     url: "https://painel.fastphoto.com.br/",
   },
   {
-    slug: "stockfy",
-    title: "StockFy",
+    slug: "estoqueria",
+    title: "Estoqueria",
     category: "Gestão de estoque",
-    description: "Entradas, saídas e saldo de cada variação de produto.",
+    description:
+      "Saldo por cor e tamanho, etiquetas e aviso de reposição para lojas.",
     stack: ["Next.js", "Prisma", "PostgreSQL"],
-    domain: "stockfy · painel",
-    screen: "/work/screens/stockfy.webp",
+    domain: "estoqueria · painel",
+    screen: "/work/screens/estoqueria-painel.webp",
+    mobile: "/work/mobile/estoqueria.jpg",
   },
   {
     slug: "exoplorer",
@@ -249,13 +251,6 @@ export const liveProjects: LiveProject[] = [
 ];
 
 export const publicRepos = [
-  {
-    name: "stockfy",
-    title: "StockFy",
-    description:
-      "Sistema de estoque multiempresa em Next.js, Prisma e PostgreSQL, com saldo por variação de produto.",
-    stack: ["TypeScript", "Next.js", "Prisma"],
-  },
   {
     name: "sporthub-front",
     title: "SportHub — front-end",
@@ -430,7 +425,7 @@ export const stackGroups: StackGroup[] = [
     items: [
       {
         name: "Next.js",
-        where: "NECCUP, StockFy, FastPhoto, Claraboia e este portfólio.",
+        where: "NECCUP, Estoqueria, FastPhoto, Claraboia e este portfólio.",
         tag: "principal",
       },
       { name: "React", where: "Arena de jogos do Footly e telas do SportHub." },
@@ -454,13 +449,13 @@ export const stackGroups: StackGroup[] = [
       { name: "C#", where: "APIs de negócio na CASSE." },
       {
         name: "PostgreSQL",
-        where: "Regras e ranking do Footly, estoque do StockFy, pedidos do FastPhoto.",
+        where: "Regras e ranking do Footly, estoque da Estoqueria, pedidos do FastPhoto.",
       },
       { name: "SQL", where: "Análise, validação e otimização de dados na CASSE." },
       { name: "Supabase", where: "Login com Google e progresso do Footly." },
       { name: "Firebase", where: "Firestore e Auth da NECCUP e painel deste site." },
       { name: "Node.js", where: "Agente local de impressão do FastPhoto." },
-      { name: "Prisma", where: "Modelagem multiempresa do StockFy." },
+      { name: "Prisma", where: "Modelagem multiempresa da Estoqueria." },
     ],
   },
   {
@@ -511,8 +506,8 @@ export const services = [
     title: "APIs e bancos de dados",
     icon: "database" as const,
     text: "Modelagem e regras de negócio perto dos dados: saldo, histórico e permissões que não se perdem.",
-    example: "StockFy",
-    slug: "stockfy",
+    example: "Estoqueria",
+    slug: "estoqueria",
   },
   {
     title: "Automação e integrações",

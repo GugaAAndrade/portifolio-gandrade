@@ -1,6 +1,7 @@
 type CaseStudy = {
   role: string;
-  screen: { src: string; caption: string };
+  // card: cover for the archive when the screen would be cropped there.
+  screen: { src: string; caption: string; card?: string };
   question: string;
   challenge: string;
   decisions: { title: string; detail: string }[];
@@ -47,44 +48,44 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     implementation:
       "React organiza os modos de jogo em uma arena comum. O Supabase associa a sessão às partidas e o PostgreSQL guarda tentativas, pontuação e progresso para que a mesma conta continue jogando em outro aparelho.",
   },
-  stockfy: {
+  estoqueria: {
     screen: {
-      src: "/work/screens/stockfy.webp",
-      caption:
-        "Página de apresentação com os indicadores ilustrativos do estoque.",
+      src: "/work/screens/estoqueria.webp",
+      card: "/work/estoqueria.webp",
+      caption: "Tela de reposição com a loja de exemplo do próprio sistema.",
     },
-    role: "Desenvolvimento full stack",
-    question: "Qual peça realmente saiu do estoque?",
+    role: "Desenvolvimento de produto full stack",
+    question: "Qual peça vai faltar antes de a entrega chegar?",
     challenge:
-      "Uma camiseta preta tamanho M e uma preta tamanho G aparecem com o mesmo nome no catálogo. Na hora da venda, saber o total de camisetas diz pouco sobre a próxima unidade que o vendedor pode oferecer.",
+      "Uma camiseta azul M e uma branca G têm o mesmo nome, mas não acabam no mesmo dia. Saber o total de camisetas diz pouco para quem está no balcão ou precisa fechar o pedido com o fornecedor.",
     decisions: [
       {
-        title: "O saldo pertence à variação",
+        title: "O código se explica",
         detail:
-          "O produto reúne o nome e a categoria. Cada combinação de atributos tem um SKU, uma quantidade disponível e um estoque mínimo próprios. A equipe registra a entrada ou saída escolhendo essa combinação.",
+          "CAMBAS-AZU-M é a camiseta básica, azul, tamanho M. O sistema monta o código a partir do nome e das opções do produto, e a loja que já tem os seus pode continuar com eles.",
       },
       {
-        title: "Saldo e histórico andam juntos",
+        title: "Duas vendas da última peça viram uma fila",
         detail:
-          "A movimentação grava a quantidade e quem fez o lançamento na mesma transação que atualiza o estoque. Uma saída maior que o saldo disponível é recusada antes da gravação.",
+          "Cada lançamento trava o item até terminar. Se duas pessoas vendem a última unidade ao mesmo tempo, a segunda já encontra o saldo atualizado.",
       },
     ],
     workflow: [
       {
-        title: "Cadastrar o item",
-        detail: "Cor e tamanho identificam cada variação.",
+        title: "Cadastrar ou importar",
+        detail: "Cores e tamanhos geram as variações; a planilha também serve.",
       },
       {
-        title: "Lançar a saída",
-        detail: "A equipe escolhe o SKU e a quantidade.",
+        title: "Etiquetar e bipar",
+        detail: "O leitor ou a câmera do celular encontra o item.",
       },
       {
-        title: "Conferir o saldo",
-        detail: "O histórico registra a movimentação por empresa.",
+        title: "Repor na hora certa",
+        detail: "A sugestão junta o ritmo de venda e o prazo do fornecedor.",
       },
     ],
     implementation:
-      "O Next.js atende o painel e as rotas internas. Com Prisma, cada consulta de movimentação carrega o identificador da empresa. No PostgreSQL, um mesmo SKU pode existir em empresas diferentes e é único dentro de cada uma.",
+      "A aplicação usa Next.js, Prisma e PostgreSQL. Além do filtro em cada consulta, políticas no próprio banco separam os dados de cada empresa. O Stripe cuida das assinaturas, e o projeto tem testes de regras, de API e de interface.",
   },
   "neccup-system": {
     screen: {
@@ -314,5 +315,83 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     ],
     implementation:
       "Minha atuação foi no front-end com Next.js e React. A interface em TypeScript consulta a API da equipe para obter quadras e reservas. Login, perfil e telas de estabelecimento dão acesso às ações de cada tipo de conta.",
+  },
+  idlenav: {
+    screen: {
+      src: "/work/screens/idlenav.webp",
+      card: "/work/idlenav-app.webp",
+      caption: "Quatro sessões independentes do mesmo jogo em uma janela.",
+    },
+    role: "Desenvolvimento do aplicativo",
+    question: "Como manter quatro contas abertas sem perder nenhuma?",
+    challenge:
+      "Em um navegador comum, as abas do mesmo site dividem o login. Quem joga com mais de uma conta acaba com vários navegadores abertos, sem perceber quando um deles travou ou caiu.",
+    decisions: [
+      {
+        title: "Cada conta tem a própria sessão",
+        detail:
+          "Cookies e armazenamento ficam separados por conta. Ocultar uma tela não recarrega a página, e fechar uma conta guarda o perfil para reabrir depois.",
+      },
+      {
+        title: "A recuperação sabe a hora de parar",
+        detail:
+          "Quedas temporárias geram até três tentativas, com espera de 2, 4 e 8 minutos. Páginas bloqueadas ou que pedem login não são recarregadas sozinhas.",
+      },
+    ],
+    workflow: [
+      {
+        title: "Adicionar o jogo",
+        detail: "O link vira uma pasta com contas independentes.",
+      },
+      {
+        title: "Montar a grade",
+        detail: "As telas podem ter o mesmo tamanho ou destacar uma conta.",
+      },
+      {
+        title: "Deixar rodando",
+        detail: "Memória e estado de cada conta aparecem na lateral.",
+      },
+    ],
+    implementation:
+      "O aplicativo usa Electron, com uma visualização isolada por conta e sem acesso do jogo ao sistema. No Pokéidle, um limite de 15, 30 ou 60 quadros reduz só o desenho da tela. A lista de contas tem cópia de segurança, e as regras de sessão e recuperação têm testes automatizados.",
+  },
+  crossplay: {
+    screen: {
+      src: "/work/screens/crossplay.webp",
+      card: "/work/crossplay-app.webp",
+      caption: "Biblioteca com os jogos encontrados na instalação local.",
+    },
+    role: "Desenvolvimento do aplicativo",
+    question: "Dá para abrir um jogo de Windows no Mac com um clique?",
+    challenge:
+      "Rodar um jogo de Windows no Mac costuma passar por ambientes, atalhos e pastas escondidas. Eu queria chegar na parte que interessa: ver a capa do jogo e clicar em Jogar.",
+    decisions: [
+      {
+        title: "A biblioteca nasce dos arquivos locais",
+        detail:
+          "O aplicativo lê os registros que a própria Steam deixa no disco e usa as capas que já estão lá. Não pede senha, e downloads incompletos ficam de fora.",
+      },
+      {
+        title: "Encerrar sem atingir o resto",
+        detail:
+          "Cada sessão é ligada ao seu próprio ambiente. Ao parar um jogo, o CrossPlay encerra aquele ambiente e só libera a interface depois de confirmar que ele fechou.",
+      },
+    ],
+    workflow: [
+      {
+        title: "Encontrar os jogos",
+        detail: "A biblioteca se atualiza a cada cinco segundos.",
+      },
+      {
+        title: "Clicar em Jogar",
+        detail: "O jogo abre pela Steam do ambiente Windows.",
+      },
+      {
+        title: "Encerrar a sessão",
+        detail: "Ao sair, dá para fechar tudo ou manter o jogo aberto.",
+      },
+    ],
+    implementation:
+      "A interface é nativa, em SwiftUI, e o núcleo é um pacote Swift separado, sem dependências externas. O CrossPlay controla um ambiente Wine instalado à parte e não inclui esse motor. A compatibilidade varia de jogo para jogo.",
   },
 };

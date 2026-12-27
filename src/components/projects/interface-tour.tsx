@@ -6,6 +6,34 @@ import { useState } from "react";
 
 type Detail = { label: string; position: string; description: string };
 const details: Record<string, [Detail, Detail]> = {
+  idlenav: [
+    {
+      label: "Contas do jogo",
+      position: "8% 19%",
+      description:
+        "A lateral mostra o estado, o som e a memória usada por cada conta. Um clique oculta ou devolve a tela à grade.",
+    },
+    {
+      label: "Formato da grade",
+      position: "87% 3%",
+      description:
+        "Os três ícones alternam entre telas iguais, destaque à esquerda e destaque em cima.",
+    },
+  ],
+  crossplay: [
+    {
+      label: "Jogos encontrados",
+      position: "35% 35%",
+      description:
+        "As capas vêm dos arquivos que a Steam já guardou no computador. O botão Jogar fica logo abaixo de cada uma.",
+    },
+    {
+      label: "Acesso à Steam",
+      position: "18% 14%",
+      description:
+        "A lateral abre a Steam do ambiente Windows para instalar outros jogos, que depois aparecem na biblioteca.",
+    },
+  ],
   footly: [
     {
       label: "Entrada na partida",
@@ -20,18 +48,18 @@ const details: Record<string, [Detail, Detail]> = {
         "Ao lado do campo, o jogador encontra o limite de tentativas e a informação de que o adversário secreto é o mesmo para toda a torcida.",
     },
   ],
-  stockfy: [
+  estoqueria: [
     {
-      label: "Indicadores do estoque",
-      position: "82% 36%",
+      label: "Dias até acabar",
+      position: "57% 39%",
       description:
-        "A apresentação do painel usa dados ilustrativos para mostrar giro em 30 dias, quantidade de itens críticos e valor do estoque.",
+        "A barra compara o estoque com o ritmo de venda. A marca preta mostra o dia em que a entrega chega se o pedido sair hoje.",
     },
     {
-      label: "Alertas de reposição",
-      position: "85% 72%",
+      label: "Código que se lê",
+      position: "44% 40%",
       description:
-        "Abaixo dos indicadores, o aviso de estoque mínimo põe em evidência as variações que precisam de atenção.",
+        "Produto, cor e tamanho formam o código de cada variação. Cada parte tem uma cor, então dá para entender sem consultar uma tabela.",
     },
   ],
   "neccup-system": [
