@@ -133,7 +133,7 @@ export const featuredWorks: FeaturedWork[] = [
     summary:
       "Controle de estoque para lojas com cor, tamanho e modelo: código que se explica, etiqueta pronta e aviso antes de faltar.",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
-    note: "Era o StockFy, refeito com novo nome e visual.",
+    note: "Site, aplicativo e assinatura",
     flowTitle: "Por onde a movimentação passa",
     flow: [
       { title: "Balcão", detail: "Leitor USB ou câmera do celular" },

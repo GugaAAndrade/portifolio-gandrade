@@ -12,7 +12,7 @@ export const codeProjects: Project[] = [
     shortDescription:
       "Controle de estoque para lojas que vendem produto com cor, tamanho e modelo, com etiquetas e aviso de reposição.",
     fullDescription:
-      "Na Estoqueria, cada variação tem código, saldo e histórico próprios. A loja lança entradas, vendas e contagens com leitor USB ou pela câmera do celular, imprime etiquetas e traz os produtos que já estão em uma planilha.\n\nDesenvolvi o produto inteiro: site, aplicativo, regras de estoque, permissões da equipe e cobrança por assinatura. Ele começou como StockFy e foi refeito com nome, visual e códigos novos.",
+      "Na Estoqueria, cada variação tem código, saldo e histórico próprios. A loja lança entradas, vendas e contagens com leitor USB ou pela câmera do celular, imprime etiquetas e traz os produtos que já estão em uma planilha.\n\nDesenvolvi o produto inteiro: site, aplicativo, regras de estoque, permissões da equipe e cobrança por assinatura.",
     tags: ["Sistemas", "Gestão de estoque"],
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
     coverImage: "/work/estoqueria.webp",

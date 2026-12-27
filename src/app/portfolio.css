@@ -481,10 +481,6 @@
   --feature-light: #b5dd8d;
   background: #18231c;
 }
-.feature-panel.theme-stockfy {
-  --feature-light: #a7e6ee;
-  background: #142629;
-}
 .feature-panel.theme-neccup-system {
   --feature-light: #dbbfef;
   background: #2b1f37;
