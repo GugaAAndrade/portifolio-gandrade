@@ -80,8 +80,7 @@ export function ProjectGallery({
                   src={src}
                   alt={captions[src] || `${title}, imagem ${index + 1}`}
                   fill
-                  sizes="(max-width: 820px) 92vw, 54vw"
-                  priority={index === 0}
+                  sizes="(max-width: 900px) 92vw, 1200px"
                   unoptimized={/^https?:/i.test(src)}
                 />
               </div>
@@ -121,7 +120,7 @@ export function ProjectGallery({
               <Image
                 src={src}
                 fill
-                sizes="50px"
+                sizes="160px"
                 alt=""
                 unoptimized={/^https?:/i.test(src)}
               />

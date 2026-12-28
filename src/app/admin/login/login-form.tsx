@@ -10,10 +10,25 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { firebaseAuth } from "@/lib/firebase/client";
 
+function loginError(error: unknown) {
+  const code = (error as { code?: string })?.code ?? "";
+  if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(code))
+    return "E-mail ou senha incorretos.";
+  if (code.includes("too-many-requests"))
+    return "Muitas tentativas. Espere alguns minutos e tente de novo.";
+  if (code.includes("network-request-failed"))
+    return "Sem conexão. Confira a internet e tente de novo.";
+  return code || !(error instanceof Error)
+    ? "Não consegui entrar. Tente de novo."
+    : error.message;
+}
+
 export default function AdminLoginForm() {
   const router = useRouter();
   const search = useSearchParams();
-  const next = search.get("next") ?? "/admin";
+  // Só volta para páginas do próprio admin.
+  const wanted = search.get("next") ?? "";
+  const next = /^\/admin(\/|$)/.test(wanted) ? wanted : "/admin";
 
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -51,7 +66,7 @@ export default function AdminLoginForm() {
       router.push(next);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Erro ao entrar");
+      setError(loginError(err));
     } finally {
       setLoading(false);
     }
@@ -69,8 +84,7 @@ export default function AdminLoginForm() {
           <Lock className="size-5" />
         </span>
         <div>
-          <p className="admin-kicker">área administrativa</p>
-          <h1 className="mt-2 text-xl font-semibold tracking-tight">Login admin</h1>
+          <h1 className="text-xl font-semibold tracking-tight">Entrar no admin</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Acesso restrito. Use seu e-mail autorizado.
           </p>
@@ -82,16 +96,16 @@ export default function AdminLoginForm() {
           <label htmlFor="email" className="text-sm font-medium">
             E-mail
           </label>
-          <Input id="email" name="email" type="email" required />
+          <Input id="email" name="email" type="email" autoComplete="username" required />
         </div>
         <div className="space-y-2">
           <label htmlFor="password" className="text-sm font-medium">
             Senha
           </label>
-          <Input id="password" name="password" type="password" required />
+          <Input id="password" name="password" type="password" autoComplete="current-password" required />
         </div>
 
-        {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        {error ? <p role="alert" className="text-sm text-[#ff9c9c]">{error}</p> : null}
 
         <Button type="submit" size="lg" className="w-full" disabled={loading}>
           {loading ? (

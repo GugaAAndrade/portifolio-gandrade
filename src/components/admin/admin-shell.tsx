@@ -1,21 +1,34 @@
 "use client";
 
-import { FolderKanban, Home, Inbox, LayoutDashboard, LogOut } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import {
+  ArrowUpRight,
+  FolderKanban,
+  Globe,
+  Inbox,
+  LayoutDashboard,
+  LogOut,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
+import { leadsQuery } from "@/lib/admin/client";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin", label: "Início", icon: LayoutDashboard },
   { href: "/admin/projects", label: "Projetos", icon: FolderKanban },
-  { href: "/admin/leads", label: "Leads", icon: Inbox },
+  { href: "/admin/no-ar", label: "No ar", icon: Globe },
+  { href: "/admin/leads", label: "Mensagens", icon: Inbox },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const leads = useQuery(leadsQuery);
+  const unread = (leads.data ?? []).filter(
+    (lead) => !lead.read && !lead.archived,
+  ).length;
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -23,72 +36,73 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     router.refresh();
   };
 
-  const goHome = () => {
-    router.push("/");
-  };
-
   return (
-    <div className="site-theme relative min-h-dvh overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 soft-vignette" />
-      <div className="pointer-events-none absolute inset-0 -z-10 story-grid opacity-20" />
+    <div className="site-theme min-h-dvh md:grid md:grid-cols-[232px_minmax(0,1fr)]">
+      <aside className="border-border/70 flex items-center justify-between gap-4 border-b px-4 py-3 md:sticky md:top-0 md:h-dvh md:flex-col md:items-stretch md:justify-start md:border-r md:border-b-0 md:p-5">
+        <Link href="/admin" className="flex items-center gap-3 rounded-lg">
+          <span className="admin-mark" aria-hidden="true">
+            g/a
+          </span>
+          <span className="font-semibold tracking-tight">Admin</span>
+        </Link>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 md:grid-cols-12">
-        <aside className="md:col-span-3">
-          <div className="sticky top-20 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_24px_60px_-46px_rgba(0,0,0,0.75)]">
-            <div className="flex items-center gap-3 px-2 pb-4">
-              <span className="admin-mark" aria-hidden="true">
-                g/a
-              </span>
-              <div>
-                <p className="text-sm font-semibold tracking-tight">Gustavo Andrade</p>
-                <p className="admin-kicker">admin</p>
-              </div>
-            </div>
-            <nav className="grid gap-1">
-              {items.map((it) => {
-                const active = pathname === it.href;
-                const Icon = it.icon;
-                return (
-                  <Link
-                    key={it.href}
-                    href={it.href}
-                    className={cn(
-                      "flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition",
-                      active
-                        ? "border border-primary/40 bg-primary/10 text-foreground [&>svg]:text-primary"
-                        : "border border-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-                    )}
-                  >
-                    <Icon className="size-4" />
-                    {it.label}
-                  </Link>
-                );
-              })}
-            </nav>
-            <div className="mt-4 flex flex-col gap-2 border-t border-border/50 pt-4">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full justify-start"
-                onClick={goHome}
+        <nav
+          aria-label="Admin"
+          className="border-border bg-background fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t pb-[env(safe-area-inset-bottom)] md:static md:mt-5 md:grid-cols-1 md:gap-1 md:border-0 md:bg-transparent md:pb-0"
+        >
+          {items.map(({ href, label, icon: Icon }) => {
+            const active =
+              href === "/admin" ? pathname === href : pathname.startsWith(href);
+            const badge = href === "/admin/leads" && unread > 0;
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-3 md:text-[15px]",
+                  active
+                    ? "text-foreground md:bg-accent [&>svg]:text-primary"
+                    : "text-muted-foreground hover:text-foreground md:hover:bg-accent/60",
+                )}
               >
-                <Home className="mr-2 size-4" />
-                Voltar ao site
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full justify-start"
-                onClick={logout}
-              >
-                <LogOut className="mr-2 size-4" />
-                Logout
-              </Button>
-            </div>
-          </div>
-        </aside>
-        <div className="md:col-span-9">{children}</div>
-      </div>
+                <Icon className="size-5 md:size-[18px]" aria-hidden="true" />
+                {label}
+                {badge ? (
+                  <span className="bg-primary text-primary-foreground absolute top-1.5 left-[calc(50%+8px)] min-w-5 rounded-full px-1.5 text-center text-xs leading-5 font-semibold md:static md:ml-auto">
+                    {unread}
+                    <span className="sr-only"> novas</span>
+                  </span>
+                ) : null}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex gap-1 md:mt-auto md:flex-col">
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-muted-foreground hover:text-foreground flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm"
+          >
+            <ArrowUpRight className="size-[18px]" aria-hidden="true" />
+            Ver o site
+          </a>
+          <button
+            type="button"
+            onClick={logout}
+            className="text-muted-foreground hover:text-foreground flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 text-sm"
+          >
+            <LogOut className="size-[18px]" aria-hidden="true" />
+            Sair
+          </button>
+        </div>
+      </aside>
+
+      <main className="min-w-0 px-4 pt-7 pb-28 md:px-10 md:pt-10 md:pb-16">
+        <div className="mx-auto max-w-[1080px]">{children}</div>
+      </main>
     </div>
   );
 }

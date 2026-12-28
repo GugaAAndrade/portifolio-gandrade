@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 const items = [
   { label: "Sobre", id: "sobre" },
   { label: "Trabalhos", id: "projetos" },
+  { label: "Todos os projetos", id: "todos", href: "/projects" },
   { label: "Trajetória", id: "journey" },
   { label: "Stack", id: "stack" },
   { label: "Contato", id: "contato" },
@@ -122,11 +123,11 @@ export function SiteHeader() {
           {items.map((item, index) => {
             const active = isHome
               ? section === item.id
-              : pathname.startsWith("/projects") && item.id === "projetos";
+              : pathname.startsWith("/projects") && item.id === "todos";
             return (
               <Link
                 key={item.id}
-                href={`/#${item.id}`}
+                href={item.href ?? `/#${item.id}`}
                 aria-current={active ? "location" : undefined}
                 onClick={() => setExpanded(false)}
               >

@@ -43,210 +43,124 @@ export type FeaturedWork = {
   title: string;
   category: string;
   status: string;
-  icon: "gamepad" | "trophy" | "camera" | "boxes";
+  question: string;
   summary: string;
   stack: string[];
-  note: string;
+  // Wide tiles show the desktop screen; the others, the phone.
+  screen?: string;
+  phone?: string;
   url?: string;
-  flowTitle: string;
-  flow: { title: string; detail: string }[];
-  problem: string;
-  solution: string;
+  domain?: string;
 };
 
 export const featuredWorks: FeaturedWork[] = [
   {
     slug: "footly",
     title: "Footly",
-    category: "Produto & jogos",
+    category: "Jogos de futebol",
     status: "Beta no ar",
-    icon: "gamepad",
+    question: "Como fazer um palpite valer o mesmo para toda a torcida?",
     summary:
-      "Arena de minigames de futebol com desafio diário, modo infinito, ranking e sequência diária, alimentada por uma base de mais de 2.300 jogadores.",
-    stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Web scraping", "Vercel"],
-    note: "footly.com.br",
+      "Minigames com desafio diário, modo infinito e ranking. O servidor confere cada palpite, então a resposta nunca vai junto com a página.",
+    stack: ["React", "Supabase", "PostgreSQL"],
+    screen: "/work/screens/footly-palpites.webp",
     url: "https://footly.com.br",
-    flowTitle: "Por onde o palpite passa",
-    flow: [
-      { title: "Navegador", detail: "Envia só o nome do atleta" },
-      { title: "Supabase", detail: "Sessão ligada à conta" },
-      { title: "PostgreSQL", detail: "Função confere a tentativa" },
-      { title: "Pistas", detail: "Só o que pode ser visto" },
-    ],
-    problem:
-      "No desafio diário todo mundo tenta descobrir o mesmo jogador. Se a resposta viesse junto com a página, bastava abrir o navegador para acabar com a brincadeira.",
-    solution:
-      "A resposta mora no servidor: uma função no PostgreSQL confere cada tentativa e devolve só as pistas liberadas. Uma API própria coleta, valida e normaliza os jogadores sem criar duplicidades.",
+    domain: "footly.com.br",
   },
   {
     slug: "neccup-system",
     title: "NECCUP",
-    category: "Sistema & esporte",
-    status: "No ar",
-    icon: "trophy",
+    category: "Campeonato de Fut7",
+    status: "Novo visual, em prévia",
+    question: "O que acontece com o cartão da última rodada?",
     summary:
-      "Plataforma oficial do campeonato de Fut7: placar ao vivo, tabela, atletas e o histórico de cada edição num só sistema.",
-    stack: ["Next.js", "TypeScript", "Firebase", "Firestore"],
-    note: "neccup.com.br",
+      "Placar, tabela, atletas e suspensões seguem o regulamento de cada competição.",
+    stack: ["Next.js", "Firebase"],
+    phone: "/work/mobile/neccup-novo.jpg",
     url: "https://www.neccup.com.br",
-    flowTitle: "Por onde o lance passa",
-    flow: [
-      { title: "Painel", detail: "Organização registra o lance" },
-      { title: "Firestore", detail: "Edições, partidas e atletas" },
-      { title: "Regulamento", detail: "Cartões e suspensões" },
-      { title: "Site público", detail: "Placar e classificação" },
-    ],
-    problem:
-      "Liga e Copa têm regras disciplinares próprias. Na virada para o mata-mata os cartões zeram, mas uma suspensão pendente pode continuar valendo.",
-    solution:
-      "Cartões contados por competição, chaveamento que segue o regulamento e um único modelo de dados servindo a mesa da organização e quem acompanha de fora.",
+    domain: "neccup.com.br",
   },
   {
     slug: "fast-photo",
     title: "FastPhoto",
-    category: "Integração & hardware",
+    category: "Totem de fotos",
     status: "Projeto para cliente",
-    icon: "camera",
+    question: "Como uma confirmação de pagamento chega à impressora?",
     summary:
-      "Totem de fotos que liga a escolha do formato, o pagamento na maquininha e a impressão no local em um único pedido.",
-    stack: ["Next.js", "Node.js", "Prisma", "PostgreSQL", "Socket.IO"],
-    note: "painel.fastphoto.com.br",
+      "Formato, pagamento na maquininha e impressão viram um único pedido.",
+    stack: ["Next.js", "Node.js", "Socket.IO"],
+    phone: "/work/mobile/fastphoto.jpg",
     url: "https://painel.fastphoto.com.br/",
-    flowTitle: "Por onde o pedido passa",
-    flow: [
-      { title: "Totem", detail: "Formato e foto escolhidos" },
-      { title: "Mercado Pago", detail: "Pix ou maquininha Point" },
-      { title: "Socket.IO", detail: "Servidor chama o agente" },
-      { title: "Impressora", detail: "Status volta ao painel" },
-    ],
-    problem:
-      "A tela do totem, a cobrança na maquininha e uma impressora ligada por USB a outro computador precisavam aparecer como um único pedido para o operador.",
-    solution:
-      "A confirmação do pagamento libera a impressão. Um agente local em Node.js recebe o trabalho, fala com o driver e devolve o resultado, separando pagamento aprovado de foto impressa.",
+    domain: "painel.fastphoto.com.br",
   },
   {
     slug: "estoqueria",
     title: "Estoqueria",
-    category: "Gestão & dados",
+    category: "Controle de estoque",
     status: "Produto próprio",
-    icon: "boxes",
+    question: "Qual peça vai faltar antes de a entrega chegar?",
     summary:
-      "Controle de estoque para lojas com cor, tamanho e modelo: código que se explica, etiqueta pronta e aviso antes de faltar.",
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
-    note: "Site, aplicativo e assinatura",
-    flowTitle: "Por onde a movimentação passa",
-    flow: [
-      { title: "Balcão", detail: "Leitor USB ou câmera do celular" },
-      { title: "Variação", detail: "Saldo próprio por cor e tamanho" },
-      { title: "PostgreSQL", detail: "Saldo e histórico juntos" },
-      { title: "Reposição", detail: "Sugestão de pedido por fornecedor" },
-    ],
-    problem:
-      "Camiseta azul M e branca G têm o mesmo nome no catálogo, mas não acabam no mesmo dia. O total de camisetas não diz qual delas pedir agora.",
-    solution:
-      "Cada variação tem código, saldo e ritmo de venda próprios. O sistema cruza esse ritmo com o prazo do fornecedor e mostra o que pedir antes de faltar.",
+      "Cada cor e tamanho tem saldo e ritmo de venda próprios. O sistema cruza isso com o prazo do fornecedor e avisa o que pedir.",
+    stack: ["Next.js", "Prisma", "PostgreSQL"],
+    screen: "/work/screens/estoqueria-variacoes.webp",
   },
 ];
 
 export type LiveProject = {
   slug: string;
   title: string;
-  category: string;
   description: string;
-  stack: string[];
   domain: string;
+  url: string;
   screen: string;
-  mobile?: string;
-  url?: string;
+  // The first project may bring a second phone.
+  mobile: string[];
+  note?: string;
 };
 
+// Lista padrão, usada até o admin salvar outra em "Projetos no ar".
+// Também guarda os textos e as telas destes projetos.
 export const liveProjects: LiveProject[] = [
-  {
-    slug: "footly",
-    title: "Footly",
-    category: "Arena de jogos de futebol",
-    description:
-      "Desafios diários, palpites e rankings para disputar com a torcida.",
-    stack: ["React", "TypeScript", "Supabase"],
-    domain: "footly.com.br",
-    screen: "/work/screens/footly.webp",
-    mobile: "/work/mobile/footly.jpg",
-    url: "https://footly.com.br",
-  },
   {
     slug: "neccup-system",
     title: "NECCUP",
-    category: "Plataforma de campeonato",
     description:
-      "Placares ao vivo, tabelas, atletas e o histórico de cada edição do Fut7.",
-    stack: ["Next.js", "Firebase", "Firestore"],
+      "Placar, súmula, tabela e a história de cada edição, com um visual inspirado no cordel.",
     domain: "neccup.com.br",
-    screen: "/work/screens/neccup-2026.webp",
-    mobile: "/work/mobile/neccup.jpg",
     url: "https://www.neccup.com.br",
+    screen: "/work/screens/neccup-novo.webp",
+    mobile: ["/work/mobile/neccup-novo.jpg", "/work/mobile/neccup-temporada.jpg"],
+    note: "Prévia do novo visual. O endereço ainda abre a versão atual.",
+  },
+  {
+    slug: "footly",
+    title: "Footly",
+    description:
+      "Desafios diários, palpites e rankings para disputar com a torcida.",
+    domain: "footly.com.br",
+    url: "https://footly.com.br",
+    screen: "/work/screens/footly.webp",
+    mobile: ["/work/mobile/footly.jpg"],
   },
   {
     slug: "rafaela-arquiteta",
     title: "Rafaela Andrade",
-    category: "Portfólio de arquitetura",
     description:
-      "Fotografias de interiores e galerias por projeto para uma arquiteta.",
-    stack: ["Next.js", "TypeScript", "Firebase"],
+      "Projetos de interiores com galeria, ficha e conceito em páginas próprias.",
     domain: "arqrafaelaandrade.com",
-    screen: "/work/screens/rafaela.webp",
-    mobile: "/work/mobile/rafaela.jpg",
     url: "https://www.arqrafaelaandrade.com/",
-  },
-  {
-    slug: "claraboia-arquitetura",
-    title: "Claraboia Arquitetura",
-    category: "Site com painel",
-    description:
-      "Portfólio do escritório com painel para a equipe publicar o próprio acervo.",
-    stack: ["Next.js", "Supabase", "Tailwind CSS"],
-    domain: "claraboia · site",
-    screen: "/work/screens/claraboia.webp",
+    screen: "/work/screens/rafaela.webp",
+    mobile: ["/work/mobile/rafaela.jpg"],
   },
   {
     slug: "fast-photo",
     title: "FastPhoto",
-    category: "Totem de fotos",
     description:
       "Escolha do formato, pagamento na maquininha e impressão no local.",
-    stack: ["Next.js", "Node.js", "PostgreSQL"],
     domain: "painel.fastphoto.com.br",
-    screen: "/work/screens/fastphoto.webp",
     url: "https://painel.fastphoto.com.br/",
-  },
-  {
-    slug: "estoqueria",
-    title: "Estoqueria",
-    category: "Gestão de estoque",
-    description:
-      "Saldo por cor e tamanho, etiquetas e aviso de reposição para lojas.",
-    stack: ["Next.js", "Prisma", "PostgreSQL"],
-    domain: "estoqueria · painel",
-    screen: "/work/screens/estoqueria-painel.webp",
-    mobile: "/work/mobile/estoqueria.jpg",
-  },
-  {
-    slug: "exoplorer",
-    title: "Exoplorer",
-    category: "Projeto em equipe · MoonMonkeys",
-    description:
-      "Explorador de exoplanetas com dados de missões espaciais e visualizações.",
-    stack: ["Next.js", "React", "Three.js"],
-    domain: "exoplorer",
-    screen: "/work/screens/exoplorer.webp",
-  },
-  {
-    slug: "sporthub",
-    title: "SportHub",
-    category: "Projeto em equipe",
-    description: "Encontrar quadras esportivas e reservar um horário.",
-    stack: ["Next.js", "React", "Tailwind CSS"],
-    domain: "sporthub",
-    screen: "/work/screens/sporthub.webp",
+    screen: "/work/screens/fastphoto.webp",
+    mobile: ["/work/mobile/fastphoto.jpg"],
   },
 ];
 

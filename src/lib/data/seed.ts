@@ -4,22 +4,28 @@ import type { Project } from "@/types/project";
 // The matching redirect lives in next.config.ts.
 export const retiredSlugs = ["stockfy"];
 
+// Uploads kept on this storage are gone, but old database entries still list them.
+export const retiredImageHost = "puxvswjdvozphjvznebh.supabase.co";
+
+// Repositories that became private: their links answer 404 to visitors.
+export const privateRepos = [
+  "https://github.com/GugaAAndrade/neccup-site",
+  "https://github.com/GugaAAndrade/fast-photo",
+];
+
 // Shown from the code until they are registered in the database by the seed script.
 export const codeProjects: Project[] = [
   {
     title: "Estoqueria",
     slug: "estoqueria",
     shortDescription:
-      "Controle de estoque para lojas que vendem produto com cor, tamanho e modelo, com etiquetas e aviso de reposição.",
+      "Controle de estoque para lojas que vendem por cor, tamanho e modelo: cada variação tem saldo, código e previsão de quando acaba.",
     fullDescription:
-      "Na Estoqueria, cada variação tem código, saldo e histórico próprios. A loja lança entradas, vendas e contagens com leitor USB ou pela câmera do celular, imprime etiquetas e traz os produtos que já estão em uma planilha.\n\nDesenvolvi o produto inteiro: site, aplicativo, regras de estoque, permissões da equipe e cobrança por assinatura.",
+      "Desenvolvi o produto inteiro: site, aplicativo, regras de estoque, permissões da equipe e cobrança por assinatura. A loja traz a planilha que já tem, imprime as etiquetas e passa a lançar vendas, entradas e contagens pelo leitor USB ou pela câmera do celular.\n\nCom o ritmo de venda e o prazo do fornecedor, o sistema avisa o que repor antes de faltar e monta o pedido.",
     tags: ["Sistemas", "Gestão de estoque"],
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
     coverImage: "/work/estoqueria.webp",
-    galleryImages: [
-      "/work/screens/estoqueria-painel.webp",
-      "/work/estoqueria-produtos.webp",
-    ],
+    galleryImages: ["/work/screens/estoqueria-painel.webp"],
     featured: true,
     createdAt: Date.UTC(2026, 11, 26, 12),
   },
@@ -27,9 +33,9 @@ export const codeProjects: Project[] = [
     title: "IdleNav",
     slug: "idlenav",
     shortDescription:
-      "Aplicativo para Mac que abre até quatro contas do mesmo jogo de navegador lado a lado, cada uma com o próprio login.",
+      "Aplicativo para Mac que mantém até quatro contas do mesmo jogo abertas lado a lado, cada uma com o próprio login e recuperação automática.",
     fullDescription:
-      "Cada jogo vira uma pasta com até quatro contas. Elas aparecem em grade, podem ser ocultadas sem fechar e voltam com o login salvo quando o aplicativo abre de novo.\n\nDesenvolvi a interface, o isolamento das sessões e a recuperação automática: uma tela que trava ou perde a conexão tenta voltar sozinha, em intervalos maiores a cada falha.",
+      "Desenvolvi a interface, o isolamento das sessões, a recuperação automática e o controle de desempenho.\n\nCada jogo vira uma pasta com até quatro contas. Elas aparecem em grade, podem ser ocultadas sem fechar e voltam com o login salvo quando o aplicativo abre de novo. Som, zoom, memória e estado são controlados conta por conta.",
     tags: ["Aplicativos", "Desktop", "Jogos"],
     stack: ["Electron", "JavaScript", "Node.js"],
     coverImage: "/work/idlenav-app.webp",
@@ -41,9 +47,9 @@ export const codeProjects: Project[] = [
     title: "CrossPlay",
     slug: "crossplay",
     shortDescription:
-      "Aplicativo nativo de Mac que reúne em uma biblioteca os jogos de Windows instalados pela Steam.",
+      "Aplicativo nativo de Mac que encontra os jogos de Windows instalados pela Steam e abre cada um com um clique.",
     fullDescription:
-      "O CrossPlay encontra os jogos instalados no ambiente Windows do Mac, mostra as capas e abre cada um pelo botão Jogar. É um protótipo de uso local e depende de um ambiente de compatibilidade já instalado.\n\nDesenvolvi a interface em SwiftUI e o núcleo em Swift, que lê os arquivos locais da Steam, acompanha a sessão aberta e encerra somente o ambiente certo. Os dois têm testes automatizados.",
+      "Desenvolvi a interface em SwiftUI e o núcleo em Swift, que lê os arquivos locais da Steam, monta a biblioteca com as capas, abre o jogo e acompanha a sessão até o fim.\n\nÉ um protótipo de uso local e depende de um ambiente de compatibilidade já instalado.",
     tags: ["Aplicativos", "Desktop", "Jogos"],
     stack: ["Swift", "SwiftUI", "Swift Testing"],
     coverImage: "/work/crossplay-app.webp",
@@ -59,9 +65,9 @@ export const portfolioProjects: Project[] = [
     title: "Footly",
     slug: "footly",
     shortDescription:
-      "Uma arena de jogos de futebol com desafios diários, palpites e rankings para disputar com a torcida.",
+      "Uma arena de jogos de futebol com desafio novo todo dia, ranking conferido no servidor e uma base de 6.227 atletas.",
     fullDescription:
-      "No Footly, a carreira de um atleta pode virar uma pista, uma foto desfocada ou uma pergunta contra o relógio. Os jogos usam o mesmo catálogo de jogadores, clubes e ligas.\n\nDesenvolvi a interface em React e as regras de pontuação no PostgreSQL. O progresso acompanha a conta, então quem começa uma partida no celular pode retomá-la no computador.",
+      "Construí a arena inteira: os jogos, o catálogo de atletas, clubes e ligas, o ranking semanal, as conquistas e o salvamento por conta. A carreira de um atleta pode virar uma pista, uma foto desfocada ou uma casa do Bingo, porque todos os jogos bebem da mesma base.\n\nO ranking recebe resultados conferidos no servidor, e quem começa uma partida no celular pode terminar no computador.",
     tags: ["Jogos", "Futebol"],
     stack: ["React", "TypeScript", "Vite", "Supabase", "PostgreSQL"],
     coverImage: "/work/footly.webp",
@@ -74,12 +80,12 @@ export const portfolioProjects: Project[] = [
     title: "NECCUP",
     slug: "neccup-system",
     shortDescription:
-      "A plataforma oficial do campeonato de Fut7 reúne placares ao vivo, tabelas, atletas e o histórico de cada edição.",
+      "A plataforma oficial de um campeonato de Fut7 com 18 times: placar ao vivo, súmula, tabela, mata-mata e suspensões calculadas pelo regulamento.",
     fullDescription:
-      "Durante a rodada, a organização registra os lances e a torcida acompanha as partidas. O mesmo sistema guarda a classificação, as estatísticas de cada atleta e o histórico das edições.\n\nImplementei o site público e o painel da organização em Next.js e Firebase. As regras da Liga e da Copa Cangaço orientam a formação do mata-mata, a contagem de cartões e as suspensões.",
+      "Implementei o site público e o painel da organização. Durante a rodada, a mesa registra gols e cartões, e a torcida acompanha o placar, a classificação e a artilharia.\n\nPor trás da tabela está o regulamento: vagas, playoffs, cartões por competição e suspensões. O mesmo sistema guarda o histórico das edições e a trajetória de cada atleta.",
     tags: ["Sistemas", "Futebol"],
     stack: ["Next.js", "TypeScript", "Firebase", "Firestore"],
-    coverImage: "/work/neccup.webp",
+    coverImage: "/work/screens/neccup-novo.webp",
     galleryImages: [],
     liveUrl: "https://www.neccup.com.br",
     featured: true,
@@ -89,9 +95,9 @@ export const portfolioProjects: Project[] = [
     title: "FastPhoto",
     slug: "fast-photo",
     shortDescription:
-      "Totem de fotos que conecta a escolha do formato, o pagamento na maquininha e a impressão no local.",
+      "Totem de fotos que vai da escolha do formato ao papel na mão: edição na tela, Pix ou maquininha e impressão na hora.",
     fullDescription:
-      "O pedido começa na tela do totem e termina na impressora. Integrei o pagamento, o registro do pedido e a fila de impressão para que o operador acompanhe cada etapa.\n\nO painel em Next.js concentra formatos, pedidos e totens. Um agente local no computador da impressora recebe o trabalho e devolve o status ao painel.",
+      "Integrei o caminho inteiro: a edição da foto no totem, a cobrança por Pix ou maquininha, a fila de impressão e o painel de quem opera.\n\nNo painel ficam os formatos, os preços, as molduras, os totens e o faturamento. No computador da cabine, um agente recebe cada trabalho, manda para a impressora e devolve o resultado.",
     tags: ["Automação", "Sistemas"],
     stack: ["Next.js", "Node.js", "Prisma", "PostgreSQL"],
     coverImage: "/work/fastphoto.webp",
@@ -104,9 +110,9 @@ export const portfolioProjects: Project[] = [
     title: "Claraboia Arquitetura",
     slug: "claraboia-arquitetura",
     shortDescription:
-      "Portfólio de arquitetura com galerias de projetos e um painel para o escritório atualizar o próprio acervo.",
+      "Site de arquitetura com um painel em que o escritório monta a página de cada obra: seções, ficha, plantas e autoria.",
     fullDescription:
-      "O site apresenta as arquitetas e organiza os trabalhos residenciais, comerciais e de interiores. Cada projeto tem uma página própria para as imagens e a descrição.\n\nConstruí a área de administração para que o escritório publique projetos, vincule as arquitetas responsáveis e acompanhe as mensagens de contato.",
+      "Construí o site público e o painel. No site, cada obra abre em tela cheia e segue com galerias, ficha técnica e créditos.\n\nNo painel, o escritório publica projetos, cria seções, vincula as arquitetas responsáveis, escolhe o que vai para a capa e lê as mensagens de contato.",
     tags: ["Websites", "Arquitetura"],
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     coverImage: "/work/claraboia-arquitetura.webp",
@@ -118,9 +124,9 @@ export const portfolioProjects: Project[] = [
     title: "Exoplorer",
     slug: "exoplorer",
     shortDescription:
-      "Explorador de exoplanetas com dados de missões espaciais e visualizações interativas.",
+      "Plataforma de exoplanetas criada no NASA Space Apps: catálogo com filtros, universo em 3D e previsão a partir de medidas.",
     fullDescription:
-      "Integrei a equipe MoonMonkeys, que construiu o Exoplorer para aproximar estudantes e entusiastas de astronomia dos dados sobre mundos fora do Sistema Solar.\n\nA aplicação apresenta catálogos de candidatos a exoplanetas, visualizações e conteúdo educativo. O projeto reúne Next.js, React e Three.js.",
+      "Integrei a equipe MoonMonkeys, que construiu o Exoplorer para aproximar estudantes e pesquisadores dos mundos fora do Sistema Solar.\n\nA plataforma reúne busca por massa, raio e temperatura, um mapa em 3D, telas para treinar e consultar um modelo e uma área que explica como as missões Kepler e TESS encontram planetas.",
     tags: ["Ciência", "Trabalho em equipe"],
     stack: ["Next.js", "React", "Three.js"],
     coverImage: "/work/exoplorer.webp",
@@ -132,11 +138,11 @@ export const portfolioProjects: Project[] = [
     title: "Rafaela Arquiteta",
     slug: "rafaela-arquiteta",
     shortDescription:
-      "Portfólio da arquiteta Rafaela Andrade, com fotografias de interiores e galerias por projeto.",
+      "Portfólio de arquitetura de interiores em que cada obra tem a própria composição de fotos.",
     fullDescription:
-      "Desenvolvi o site para apresentar o trabalho de Rafaela Andrade em arquitetura de interiores. Cada projeto tem sua própria seleção de fotografias.\n\nO visitante pode navegar pelo acervo, conhecer os serviços do escritório e entrar em contato com a arquiteta.",
+      "Desenvolvi o site que apresenta o trabalho de Rafaela Andrade em arquitetura de interiores, do acervo à página de cada obra.\n\nO visitante filtra os projetos, lê o conceito, amplia as fotografias e encontra o caminho para falar com a arquiteta.",
     tags: ["Websites", "Arquitetura"],
-    stack: ["Next.js", "TypeScript", "Firebase", "Supabase"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zod"],
     galleryImages: ["/work/rafaela-alma.webp", "/work/rafaela-bruma.webp"],
     coverImage: "/work/rafaela-arquiteta.webp",
     liveUrl: "https://www.arqrafaelaandrade.com/",
@@ -147,9 +153,9 @@ export const portfolioProjects: Project[] = [
     title: "SportHub",
     slug: "sporthub",
     shortDescription:
-      "Projeto em equipe para encontrar quadras esportivas e reservar um horário. Trabalhei no front-end.",
+      "Projeto em equipe para encontrar uma quadra e reservar um horário que está mesmo livre. Trabalhei no front-end.",
     fullDescription:
-      "No SportHub, o jogador encontra centros esportivos, consulta quadras e escolhe quando jogar. Os estabelecimentos gerenciam quadras e horários no mesmo produto.\n\nFiz parte da equipe de desenvolvimento e trabalhei nas interfaces de login, perfil e estabelecimentos em Next.js e React.",
+      "Fiz parte da equipe de desenvolvimento e trabalhei nas interfaces de login, perfil e estabelecimentos, em Next.js e React.\n\nO jogador procura pelo esporte, escolhe a data e reserva com o grupo. O estabelecimento cadastra as quadras e controla os horários no mesmo produto.",
     tags: ["Sistemas", "Esportes", "Trabalho em equipe"],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     coverImage: "/work/sporthub.webp",

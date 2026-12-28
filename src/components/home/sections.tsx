@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   ArrowUpRight,
   Award,
   Code2,
@@ -13,13 +14,12 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { LiveIndex } from "@/components/home/live-index";
 import {
   certifications,
   education,
   languages,
   hackathons,
-  liveProjects,
+  type LiveProject,
   profile,
   publicRepos,
   services,
@@ -39,34 +39,79 @@ export function SectionLabel({ index, label }: { index: string; label: string })
 
 /* ---------- Projetos no ar ---------- */
 
-export function LiveProjects() {
-  const withUrl = liveProjects.filter((p) => p.url).length;
+/** Fecha a última linha da grade quando sobram um ou dois painéis. */
+function panelSpan(index: number, total: number) {
+  const rest = (total - 1) % 3;
+  if (index === 0 || !rest || index < total - rest) return undefined;
+  return rest === 1 ? "wide" : "half";
+}
+
+export function LiveProjects({ projects }: { projects: LiveProject[] }) {
   return (
     <section className="hm-live" aria-labelledby="no-ar-titulo">
       <div className="hm-wrap">
         <div className="hm-live-head" data-reveal>
           <h2 id="no-ar-titulo">Projetos no ar</h2>
-          <p>
-            O que eu construí e dá para abrir agora: produtos próprios, sites de
-            clientes, projetos em equipe e código público.
-          </p>
+          <p>Sites que você pode abrir agora.</p>
         </div>
-        <dl className="hm-live-counts">
-          <div>
-            <dt>{String(liveProjects.length).padStart(2, "0")}</dt>
-            <dd>Produtos e sites</dd>
-          </div>
-          <div>
-            <dt>{String(withUrl).padStart(2, "0")}</dt>
-            <dd>Com domínio público</dd>
-          </div>
-          <div>
-            <dt>{String(publicRepos.length).padStart(2, "0")}</dt>
-            <dd>Repositórios públicos</dd>
-          </div>
-        </dl>
 
-        <LiveIndex projects={liveProjects} />
+        <ul className="lv">
+          {projects.map((project, index) => (
+            <li
+              key={project.slug}
+              className="lv-item"
+              data-span={panelSpan(index, projects.length)}
+              data-phones={project.mobile.length || undefined}
+              data-reveal
+            >
+              <span className="lv-light" aria-hidden="true">
+                <Image src={project.screen} alt="" width={320} height={205} />
+              </span>
+              <a
+                className="lv-stage"
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <span className="lv-screen">
+                  <Image
+                    src={project.screen}
+                    alt=""
+                    width={1280}
+                    height={820}
+                    sizes="(max-width: 1000px) 92vw, 760px"
+                  />
+                </span>
+                {project.mobile.slice(0, index ? 1 : 2).map((src, i) => (
+                  <span
+                    key={src}
+                    className={i ? "lv-phone lv-phone-left" : "lv-phone"}
+                  >
+                    <Image src={src} alt="" width={750} height={1624} sizes="180px" />
+                  </span>
+                ))}
+              </a>
+              <div className="lv-text">
+                <h3>{project.title}</h3>
+                <div>
+                  <p>{project.description}</p>
+                  {project.note && <p className="lv-note">{project.note}</p>}
+                </div>
+                <div className="lv-links">
+                  <a href={project.url} target="_blank" rel="noreferrer">
+                    {project.domain} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <Link href={`/projects/${project.slug}`}>Ver o projeto</Link>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <Link href="/projects" className="lv-all">
+          Ver todos os projetos <ArrowRight size={16} aria-hidden="true" />
+        </Link>
 
         <div className="hm-repos">
           <div className="hm-repos-head">
@@ -330,7 +375,8 @@ const serviceIcons = {
   globe: Globe,
 };
 
-export function Services() {
+/** `visible`: slugs que têm página no site. Projeto oculto perde o link. */
+export function Services({ visible }: { visible: string[] }) {
   return (
     <section id="servicos" className="hm-section hm-services">
       <div className="hm-wrap">
@@ -362,10 +408,15 @@ export function Services() {
                 </div>
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
-                <Link href={`/projects/${service.slug}`} className="hm-service-case">
-                  <small>Case</small>
-                  {service.example} <ArrowUpRight size={13} />
-                </Link>
+                {visible.includes(service.slug) && (
+                  <Link
+                    href={`/projects/${service.slug}`}
+                    className="hm-service-case"
+                  >
+                    <small>Case</small>
+                    {service.example} <ArrowUpRight size={13} />
+                  </Link>
+                )}
               </li>
             );
           })}
@@ -430,7 +481,7 @@ export function Education() {
 
 /* ---------- Hackathons ---------- */
 
-export function Hackathons() {
+export function Hackathons({ visible }: { visible: string[] }) {
   const nominees = hackathons.filter((h) => h.nominee).length;
   const spaceAppsEditions = hackathons.filter(
     (h) => h.event === "NASA Space Apps",
@@ -517,7 +568,7 @@ export function Hackathons() {
                     ))}
                   </ul>
                   <span className="hk-links">
-                    {hack.projectSlug && (
+                    {hack.projectSlug && visible.includes(hack.projectSlug) && (
                       <Link href={`/projects/${hack.projectSlug}`}>
                         Estudo de caso <ArrowUpRight size={13} />
                       </Link>

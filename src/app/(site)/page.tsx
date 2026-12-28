@@ -21,6 +21,7 @@ import {
   timeline,
 } from "@/lib/data/profile";
 import { isLegacyProject } from "@/lib/data/seed";
+import { getLiveProjects } from "@/lib/db/live-projects";
 import { getProjects } from "@/lib/db/projects";
 import { getGithubActivity } from "@/lib/github";
 import "./home.css";
@@ -28,13 +29,16 @@ import "./home.css";
 export const revalidate = 120;
 
 export default async function HomePage() {
-  const [projects, activity] = await Promise.all([
+  const [projects, live, activity] = await Promise.all([
     getProjects(),
+    getLiveProjects(),
     getGithubActivity(profile.githubUser),
   ]);
   const projectCount = projects.filter(
     (project) => !isLegacyProject(project.slug),
   ).length;
+
+  const visible = projects.map((project) => project.slug);
 
   return (
     <div className="hm">
@@ -43,7 +47,11 @@ export default async function HomePage() {
       <Hero projectCount={projectCount} />
       <StatsStrip
         stats={[
-          { value: 2023, label: "início em automação, no BaneseLabs", plain: true },
+          {
+            value: 2023,
+            label: "início em automação, no BaneseLabs",
+            plain: true,
+          },
           { value: projectCount, label: "projetos publicados no arquivo" },
           { value: 2300, suffix: "+", label: "jogadores na base do Footly" },
           { value: certifications.length, label: "certificações concluídas" },
@@ -56,13 +64,15 @@ export default async function HomePage() {
           <SectionLabel index="01" label="Trabalhos selecionados" />
           <h2 className="hm-h2 hm-h2-spaced" data-reveal>
             Cada projeto começou com um problema.{" "}
-            <em>Aqui estão o antes, o depois e o caminho dos dados.</em>
+            <em>Escolha um e veja como ele foi resolvido.</em>
           </h2>
-          <WorksShowcase works={featuredWorks} />
+          <WorksShowcase
+            works={featuredWorks.filter((work) => visible.includes(work.slug))}
+          />
         </div>
       </section>
 
-      <LiveProjects />
+      <LiveProjects projects={live} />
 
       <section id="journey" className="hm-section">
         <div className="hm-wrap">
@@ -77,7 +87,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Hackathons />
+      <Hackathons visible={visible} />
       <GithubSection activity={activity} />
 
       <section id="stack" className="hm-section">
@@ -94,7 +104,7 @@ export default async function HomePage() {
       </section>
 
       <Education />
-      <Services />
+      <Services visible={visible} />
       <ContactSection />
     </div>
   );

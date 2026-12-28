@@ -7,7 +7,11 @@ import { adminDb } from "@/lib/firebase/admin";
 export async function GET() {
   await requireAdminSession();
   const db = adminDb();
-  if (!db) return NextResponse.json({ error: "Firestore não configurado" }, { status: 500 });
+  if (!db)
+    return NextResponse.json(
+      { error: "Firestore não configurado" },
+      { status: 500 },
+    );
 
   const [projectsSnap, leadsSnap] = await Promise.all([
     db.collection("projects").get(),

@@ -1,108 +1,79 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Boxes,
-  Camera,
-  Gamepad2,
-  Trophy,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { FeaturedWork } from "@/lib/data/profile";
 
-const icons = {
-  gamepad: Gamepad2,
-  trophy: Trophy,
-  camera: Camera,
-  boxes: Boxes,
-};
-
 /**
- * Trabalhos selecionados como fichas de caso que se empilham na rolagem:
- * cada ficha gruda no topo e a próxima desliza por cima.
+ * Trabalhos selecionados em mosaico: cada projeto na própria cor, com uma
+ * tela inteira. O bloco todo leva ao estudo de caso.
  */
 export function WorksShowcase({ works }: { works: FeaturedWork[] }) {
   return (
-    <ol className="wk">
-      {works.map((work, i) => {
-        const Icon = icons[work.icon];
-        return (
-          <li
-            key={work.slug}
-            className="wk-item"
-            style={{ "--i": i, "--n": works.length } as React.CSSProperties}
-          >
-            <article className="wk-card" data-reveal>
-              <header className="wk-top">
-                <span className="wk-file">
-                  caso {String(i + 1).padStart(2, "0")}
-                  <span>/{String(works.length).padStart(2, "0")}</span>
+    <ul className="wk">
+      {works.map((work) => (
+        <li
+          key={work.slug}
+          className="wk-tile"
+          data-project={work.slug}
+          data-wide={work.screen ? "" : undefined}
+          data-reveal
+        >
+          <p className="wk-meta">
+            <span>{work.category}</span>
+            <span className="wk-status">
+              <span className="hm-pulse" /> {work.status}
+            </span>
+          </p>
+          <div className="wk-text">
+            <div>
+              <h3>
+                <Link href={`/projects/${work.slug}`}>{work.title}</Link>
+              </h3>
+              <p className="wk-question">{work.question}</p>
+            </div>
+            <div className="wk-more">
+              <p className="wk-summary">{work.summary}</p>
+              <div className="wk-links">
+                <span className="wk-read" aria-hidden="true">
+                  Ver o projeto <ArrowRight size={16} />
                 </span>
-                <span className="wk-cat">
-                  <Icon size={14} /> {work.category}
-                </span>
-                <span className="wk-status">
-                  <span className="hm-pulse" /> {work.status}
-                </span>
-              </header>
-
-              <div className="wk-body">
-                <div className="wk-main">
-                  <h3>{work.title}</h3>
-                  <p className="wk-summary">{work.summary}</p>
-                  <ul className="wk-stack">
-                    {work.stack.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <div className="wk-actions">
-                    <Link href={`/projects/${work.slug}`} className="hx-btn hx-btn-amber">
-                      Ler o estudo de caso <ArrowRight size={15} />
-                    </Link>
-                    {work.url ? (
-                      <a
-                        href={work.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="wk-note"
-                      >
-                        {work.note} <ArrowUpRight size={13} />
-                      </a>
-                    ) : (
-                      <span className="wk-note">{work.note}</span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="wk-side">
-                  <div className="wk-ba">
-                    <div className="wk-before">
-                      <span className="wk-tag">antes</span>
-                      <p>{work.problem}</p>
-                    </div>
-                    <div className="wk-after">
-                      <span className="wk-tag">depois</span>
-                      <p>{work.solution}</p>
-                    </div>
-                  </div>
-
-                  <div className="wk-trace">
-                    <p className="wk-trace-head">{work.flowTitle}</p>
-                    <ol>
-                      {work.flow.map((step, s) => (
-                        <li key={step.title} style={{ "--s": s } as React.CSSProperties}>
-                          <span className="wk-trace-n">{s + 1}</span>
-                          <strong>{step.title}</strong>
-                          <small>{step.detail}</small>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
+                {work.url && (
+                  <a
+                    className="wk-site"
+                    href={work.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {work.domain} <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
               </div>
-            </article>
-          </li>
-        );
-      })}
-    </ol>
+              <p className="wk-stack">{work.stack.join(" · ")}</p>
+            </div>
+          </div>
+          <div className="wk-shot">
+            {work.screen ? (
+              <Image
+                src={work.screen}
+                alt={`Tela do ${work.title} no computador`}
+                width={1280}
+                height={820}
+                sizes="(max-width: 1100px) 90vw, 680px"
+              />
+            ) : (
+              work.phone && (
+                <Image
+                  src={work.phone}
+                  alt={`Tela do ${work.title} no celular`}
+                  width={750}
+                  height={1624}
+                  sizes="260px"
+                />
+              )
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
