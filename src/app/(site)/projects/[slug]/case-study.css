@@ -730,7 +730,6 @@ body:has(.folio-header[data-hidden]) .study-nav {
     animation: study-enter 0.2s ease-out;
   }
   @supports (animation-timeline: view()) {
-    .study-decision,
     .study-steps li,
     .study-flow li {
       animation: study-enter linear both;
@@ -758,84 +757,707 @@ body:has(.folio-header[data-hidden]) .study-nav {
   font-size: clamp(17px, 1.45vw, 22px);
   line-height: 1.55;
 }
-.study-risks {
+/* ============ Na prática ============ */
+.moment-head {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 30px);
-  margin: clamp(22px, 2.4vw, 36px) 0 0;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 18px clamp(28px, 5vw, 90px);
+  margin-bottom: clamp(30px, 4vw, 62px);
+}
+.moment-head h2 {
+  max-width: 15ch;
+  font-size: clamp(34px, 4.6vw, 72px);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.study-section .moment-head p {
+  max-width: 48ch;
+  font-size: clamp(16.5px, 1.3vw, 20px);
+  line-height: 1.5;
+}
+.study-moment ol {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 1101px) {
-  .study-risks:has(> li:nth-child(3):last-child) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.study-moment {
+  --moment-bad: #b3362b;
+  --moment-good: #1d7a4d;
 }
-@media (min-width: 901px) and (max-width: 1100px) {
-  .study-risks > li:nth-child(odd):last-child {
-    grid-column: 1 / -1;
-  }
+
+/* Palpites e clubes */
+.moment-clubs {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
 }
-.study-risks li {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+.moment-clubs th:first-child {
+  text-align: left;
 }
-.study-section .study-risks .study-risk {
+.moment-clubs :is(th, td):last-child {
+  text-align: right;
+}
+.moment-clubs thead th {
+  padding: 0 6px 18px;
+  color: var(--study-soft);
+  font-size: clamp(15.5px, 1.3vw, 19px);
+  font-weight: 500;
+}
+.moment-clubs tbody :is(th, td) {
+  padding: clamp(9px, 1vw, 15px) 6px;
+}
+.moment-clubs :is(th, td):first-child {
+  padding-left: 0;
+}
+.moment-clubs :is(th, td):last-child {
+  padding-right: 0;
+}
+.moment-clubs tbody :is(th, td:last-child) {
+  font-size: clamp(18px, 2.1vw, 32px);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+}
+.moment-clubs td span {
+  display: inline-grid;
+  vertical-align: middle;
+  place-items: center;
+  width: clamp(36px, 4.4vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px var(--study-line);
+}
+.moment-clubs td span[data-hit] {
+  background: rgb(var(--work-glow));
+  box-shadow: none;
+}
+.moment-clubs svg {
+  width: 44%;
+  height: auto;
+}
+.moment-clubs [data-tone="good"] td:last-child {
+  color: var(--moment-good);
+}
+.moment-clubs [data-tone="bad"] td:last-child {
+  color: var(--moment-bad);
+}
+
+/* Quanto cada variação dura até a entrega */
+.moment-stock {
+  --cols: 128px 92px minmax(0, 1fr);
   position: relative;
-  margin-bottom: 30px;
-  padding: clamp(20px, 2.2vw, 32px);
-  border: 1.5px dashed rgb(var(--work-glow) / 0.55);
-  border-radius: 18px;
-  color: var(--study-fg);
-  font-size: clamp(19px, 1.75vw, 27px);
-  font-weight: 520;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  padding-bottom: 46px;
 }
-.study-risk::after {
+.moment-stock li,
+.study-section .moment-stock > p {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+}
+.moment-stock li {
+  padding: 7px 0;
+}
+.moment-stock strong {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 580;
+  letter-spacing: -0.03em;
+}
+.stock-units {
+  color: var(--study-soft);
+  font-size: 16.5px;
+}
+.stock-days > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(38px, 3.6vw, 52px);
+  padding-left: 14px;
+  color: #fff;
+  font-size: clamp(16px, 1.2vw, 18px);
+  white-space: nowrap;
+}
+.stock-days > span::before {
   content: "";
   position: absolute;
-  left: 42px;
-  top: calc(100% + 1px);
-  width: 3px;
-  height: 32px;
-  background: #f5a524;
+  inset: 0 auto 0 0;
+  width: max(var(--days), 5px);
+  border-radius: 5px;
+  background: rgb(var(--work-glow));
 }
-.study-answer {
-  padding: clamp(22px, 2.6vw, 40px);
-  border-radius: 18px;
-  color: #fff;
-  background:
-    radial-gradient(
-      ellipse at 90% 0%,
-      rgb(var(--work-glow) / 0.75),
-      transparent 72%
-    ),
-    #14203d;
-}
-.study-answer-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #f8c983;
-  font-size: 13.5px;
+[data-short] .stock-days > span {
+  color: #2b1503;
   font-weight: 600;
 }
-.study-answer h3 {
-  margin: 14px 0 12px;
-  font-size: clamp(24px, 2.3vw, 36px);
-  font-weight: 580;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+.stock-days b {
+  position: relative;
+  font-weight: inherit;
 }
-.study-section .study-answer p {
+.stock-days [data-empty] {
+  color: var(--moment-bad);
+}
+[data-short] .stock-days > span::before {
+  background: #d9843b;
+}
+.study-section .moment-stock > p {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.moment-stock > p span {
+  grid-column: 3;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  margin-left: var(--delivery);
+  padding-left: 12px;
+  border-left: 3px solid var(--study-fg);
+  color: var(--study-fg);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 600;
+}
+
+/* Uma súmula e o que ela muda */
+.moment-match {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 84px);
+}
+.match-score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(24px, 3vw, 46px);
+  color: #fff;
+  background: #21103a;
+}
+.match-score span {
+  color: #f0b23a;
+  font-size: 17px;
+  font-weight: 600;
+}
+.study-section .match-score p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(24px, 2.7vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.match-score b {
+  font-weight: 560;
+}
+.match-score strong {
+  font-size: 2em;
+  font-weight: 640;
+}
+.moment-match h3 {
+  margin: 0 0 14px;
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+}
+.moment-match dl {
+  margin: 0;
+}
+.moment-match dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+}
+.moment-match dt {
+  color: var(--study-soft);
+  font-size: 16.5px;
+}
+.moment-match dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.2fr);
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 23px);
+}
+.moment-match s {
+  color: var(--study-soft);
+  text-decoration: none;
+}
+.moment-match dd strong {
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.moment-match dd svg {
+  width: 20px;
+  color: var(--study-soft);
+}
+
+/* A foto em cada papel */
+.moment-papers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(18px, 3vw, 48px);
+}
+.moment-papers figure {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+.moment-papers figure > div {
+  display: grid;
+  gap: 5%;
+  width: 84%;
+  padding: 5%;
+  background: #fff;
+  box-shadow: 0 12px 30px -14px rgb(20 40 80 / 0.4);
+}
+.moment-papers div > span {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+.moment-papers img {
+  object-fit: cover;
+}
+[data-paper="polaroid"] {
+  aspect-ratio: 4 / 5;
+  grid-template-rows: 1fr 13%;
+}
+[data-paper="classic"] {
+  aspect-ratio: 10 / 15;
+}
+.moment-papers figure > [data-paper="strip"] {
+  width: 44%;
+  aspect-ratio: 1 / 3;
+  gap: 2.4%;
+  padding: 3%;
+}
+[data-paper="strip"] span:nth-child(2) img {
+  object-position: 50% 100%;
+  filter: grayscale(1);
+}
+[data-paper="strip"] span:nth-child(3) img {
+  object-position: 50% 0;
+}
+[data-paper="square"] {
+  aspect-ratio: 1;
+}
+.moment-papers figcaption {
+  margin-top: 20px;
+  color: var(--study-soft);
+  font-size: 16.5px;
+  text-align: center;
+}
+.moment-papers figcaption strong {
+  display: block;
+  color: var(--study-fg);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+}
+
+/* Uma coisa rodando dentro da outra */
+.moment-nest div {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.24fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: clamp(12px, 1.5vw, 24px);
+  border-radius: 18px;
+  background: rgb(var(--work-glow) / 0.16);
+}
+.moment-nest,
+.moment-nest div:has(> img) {
+  display: block;
+  padding: 0;
+  background: none;
+}
+.moment-nest > div {
+  color: var(--study-fg);
+}
+.study-section .moment-nest p {
+  margin: 0;
+  color: var(--study-fg);
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+.moment-nest strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: clamp(20px, 2vw, 31px);
+  font-weight: 580;
+  letter-spacing: -0.04em;
+}
+.moment-nest img {
+  display: block;
+  width: min(100%, 132px);
+  height: auto;
+  margin-left: auto;
+  border-radius: 10px;
+}
+
+/* Duas obras, duas páginas */
+.moment-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 84px);
+}
+.moment-pages h3 {
+  margin: 0 0 16px;
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+}
+.moment-pages ol {
+  display: grid;
+  gap: 8px;
+}
+.moment-pages li {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(var(--size) * 26px);
+  padding: 12px 16px;
+  color: #3b2219;
+  background: rgb(var(--work-glow) / 0.2);
+  font-size: 16.5px;
+}
+.moment-pages li:first-child {
+  color: #fff;
+  background: url("/work/screens/claraboia-obra.webp") 50% 42% / cover;
+  background-color: rgb(var(--work-glow));
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
+}
+.moment-pages div + div li:first-child {
+  background-image: none;
+}
+
+/* Planetas na mesma escala */
+.moment-planets {
+  --unit: clamp(9px, 1.32vw, 19px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.moment-planets li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--study-soft);
+}
+.moment-planets strong {
+  color: var(--study-fg);
+  font-size: clamp(17px, 1.6vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.planet {
+  width: calc(var(--radius) * 2 * var(--unit));
+  aspect-ratio: 1;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, transparent 30%, rgb(20 8 30 / 0.62)),
+    repeating-linear-gradient(8deg, #d9763d 0 7%, #c4602c 9% 13%, #e18a50 16%);
+}
+.moment-planets li[data-earth] .planet {
+  background: radial-gradient(circle at 32% 28%, #7db7ee, #14406f 78%);
+}
+
+/* Composições da galeria */
+.moment-layouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.4vw, 56px);
+}
+.moment-layouts figure {
+  margin: 0;
+}
+.moment-layouts figure > div {
+  display: grid;
+  aspect-ratio: 1 / 1.02;
+  gap: 8px;
+}
+.moment-layouts span {
+  position: relative;
+  overflow: hidden;
+}
+.moment-layouts img {
+  object-fit: cover;
+}
+[data-layout="duo"] {
+  grid-template-columns: 1fr 1fr;
+}
+[data-layout="editorial"] {
+  grid-template: 1fr 1fr / 1.15fr 0.85fr;
+}
+[data-layout="editorial"] span:first-child {
+  grid-row: span 2;
+}
+[data-layout="mosaic"] {
+  grid-template: 1.5fr 1fr / repeat(15, 1fr);
+}
+[data-layout="mosaic"] span {
+  grid-column: span 5;
+}
+[data-layout="mosaic"] span:nth-child(1) {
+  grid-column: span 9;
+}
+[data-layout="mosaic"] span:nth-child(2) {
+  grid-column: span 6;
+}
+.moment-layouts figcaption {
+  margin-top: 16px;
+  color: var(--study-soft);
+  font-size: 16.5px;
+}
+.moment-layouts figcaption strong {
+  display: block;
+  color: var(--study-fg);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+}
+
+/* Agenda da quadra */
+.study-section .moment-day > p {
+  margin: 0 0 14px;
+  color: var(--study-fg);
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+}
+.moment-day ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+.moment-day li {
+  display: grid;
+  gap: 4px;
+  min-height: clamp(130px, 14vw, 210px);
+  align-content: space-between;
+  padding: clamp(14px, 1.5vw, 24px);
+  border-left: 1px solid var(--study-line);
+}
+.moment-day li:first-child {
+  border-left: 0;
+}
+.moment-day strong {
+  font-size: clamp(28px, 3.3vw, 52px);
+  font-weight: 560;
+  letter-spacing: -0.05em;
+}
+.moment-day li span {
+  font-size: 16px;
+}
+.moment-day li[data-state="taken"] {
+  color: #6b7280;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e8ecf1 0 8px,
+    #dfe4eb 8px 16px
+  );
+}
+.moment-day li[data-state="taken"] strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+.moment-day li[data-state="mine"] {
+  color: #111;
+  background: #f9d505;
+}
+.moment-day li[data-state="mine"] span {
+  font-weight: 600;
+}
+
+/* Dez minutos de quatro contas */
+.moment-uptime {
+  display: grid;
+  gap: 20px;
+}
+.moment-uptime > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+}
+.moment-uptime strong {
+  font-size: 18px;
+  font-weight: 580;
+}
+.uptime-bar {
+  height: clamp(30px, 3.2vw, 46px);
+  border-radius: 6px;
+  background: rgb(var(--work-glow));
+}
+[data-fell] .uptime-bar {
+  background: linear-gradient(
+    to right,
+    rgb(var(--work-glow)) 10%,
+    #ecd3cf 10% 70%,
+    rgb(var(--work-glow)) 70%
+  );
+}
+.moment-uptime ol {
+  position: relative;
+  grid-column: 2;
+  height: 74px;
+}
+.moment-uptime li {
+  position: absolute;
+  left: var(--at);
+  padding: 12px 0 0 10px;
+  border-left: 2px solid var(--moment-bad);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.moment-uptime li:nth-child(3) {
+  border-color: var(--moment-good);
+}
+.moment-uptime .uptime-back {
+  left: 70%;
+  top: 34px;
+  border: 0;
+  padding-left: 12px;
+  color: var(--moment-good);
+  font-weight: 600;
+}
+
+/* As outras regras do projeto */
+.moment-rules {
+  margin: clamp(44px, 5.5vw, 86px) 0 0;
+}
+.moment-rules > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 8px clamp(28px, 5vw, 90px);
+  padding: clamp(18px, 1.9vw, 28px) 0;
+  border-top: 1px solid var(--study-line);
+}
+.moment-rules dt {
+  font-size: clamp(21px, 2vw, 31px);
+  font-weight: 560;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.moment-rules dd {
   max-width: 56ch;
-  color: #d3dcea;
-  font-size: clamp(15.5px, 1.1vw, 17px);
+  margin: 0;
+  color: var(--study-soft);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .moment-head,
+  .moment-match,
+  .moment-rules > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .moment-papers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 34px;
+  }
+  .moment-clubs :is(th, td) {
+    letter-spacing: -0.03em;
+  }
+  .moment-clubs thead th {
+    padding-inline: 2px;
+    font-size: 13.5px;
+  }
+  .moment-clubs tbody :is(th, td) {
+    padding-inline: 2px;
+  }
+  .moment-clubs tbody :is(th, td:last-child) {
+    white-space: nowrap;
+    font-size: 15.5px;
+  }
+  .moment-clubs td span {
+    width: 30px;
+  }
+  .moment-match dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .moment-nest div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .moment-nest img {
+    margin-inline: auto;
+  }
+  .moment-stock {
+    --cols: minmax(0, 1fr) auto;
+  }
+  .stock-days {
+    grid-column: 1 / -1;
+  }
+  .stock-days > span {
+    height: 36px;
+    padding-left: 10px;
+  }
+  .stock-days {
+    margin: 6px 0;
+  }
+  .moment-stock {
+    padding-bottom: 66px;
+  }
+  .moment-stock > p span {
+    grid-column: 1 / -1;
+  }
+  .moment-planets {
+    --unit: 11px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    font-size: 14.5px;
+  }
+  .moment-planets li:last-child {
+    grid-column: 1 / -1;
+  }
+  .moment-layouts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .moment-pages {
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .moment-day ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .moment-day li {
+    min-height: 116px;
+    border-top: 1px solid var(--study-line);
+  }
+  .moment-uptime > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .moment-uptime ol {
+    grid-column: 1;
+    height: auto;
+  }
+  .moment-uptime li,
+  .moment-uptime .uptime-back {
+    position: static;
+    padding: 5px 0 5px 12px;
+    border-left: 2px solid var(--moment-bad);
+  }
+  .moment-uptime li:nth-child(n + 3) {
+    border-color: var(--moment-good);
+  }
 }
 
 /* ============ Palco da interface ============ */
@@ -1125,9 +1747,6 @@ body:has(.folio-header[data-hidden]) .study-nav {
   .tour-texts {
     grid-column: 1 / -1;
     grid-row: 1;
-  }
-  .study-risks {
-    grid-template-columns: minmax(0, 1fr);
   }
   .study .study-section .study-challenge {
     margin-left: 0;

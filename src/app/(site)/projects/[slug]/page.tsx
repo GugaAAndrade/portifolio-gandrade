@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Check,
   Github,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -14,6 +13,7 @@ import { notFound } from "next/navigation";
 import { InterfaceTour } from "@/components/projects/interface-tour";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { StudyFlow } from "@/components/projects/study-flow";
+import { StudyMoment } from "@/components/projects/study-moment";
 import { StudyNav } from "@/components/projects/study-nav";
 import { caseStudies } from "@/lib/data/case-studies";
 import { isLegacyProject } from "@/lib/data/seed";
@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({
     ...(story
       ? [
           { id: "desafio", label: "O desafio" },
-          { id: "decisoes", label: "Decisões" },
+          { id: "pratica", label: "Na prática" },
           { id: "interface", label: "Interface" },
         ]
       : []),
@@ -256,24 +256,7 @@ export default async function ProjectDetailPage({
             <h2 className="study-question">{story.question}</h2>
             <p className="study-challenge">{story.challenge}</p>
           </section>
-          <section id="decisoes" className="study-section study-wrap">
-            <h2 className="study-section-title">O que podia dar errado</h2>
-            <ol className="study-risks">
-              {story.decisions.map((decision) => (
-                <li key={decision.title}>
-                  <p className="study-risk">{decision.risk}</p>
-                  <div className="study-answer">
-                    <span className="study-answer-label">
-                      <Check size={15} strokeWidth={3} aria-hidden="true" /> A
-                      decisão
-                    </span>
-                    <h3>{decision.title}</h3>
-                    <p>{decision.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <StudyMoment slug={slug} moment={story.moment} />
           <InterfaceTour scenes={story.scenes} title={project.title} />
         </>
       )}

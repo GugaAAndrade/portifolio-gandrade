@@ -23,8 +23,12 @@ type CaseStudy = {
   more?: { src: string; caption: string }[];
   question: string;
   challenge: string;
-  // risk: the "what if" each decision answers.
-  decisions: { risk: string; title: string; detail: string }[];
+  // One concrete situation, drawn by StudyMoment, and the other rules it left out.
+  moment: {
+    title: string;
+    text: string;
+    rules: { title: string; detail: string }[];
+  };
   workflow: { title: string; detail: string }[];
   implementation: string;
   // sample: what travels through each stop, in one short example.
@@ -96,36 +100,35 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
       },
     ],
     role: "Desenvolvimento de produto",
-    question:
-      "Como fazer uma disputa justa se o jogo roda no aparelho de quem joga?",
+    question: "Como criar um desafio de futebol novo todo dia?",
     challenge:
-      "Todo dia sai um desafio novo para a torcida inteira, sorteado de uma base com 6.227 atletas. Se a resposta viajar junto com a página, alguém acha. Se cada celular calcular os próprios pontos, o ranking não vale nada. E o sorteio ainda precisa funcionar sozinho: ninguém confere a cartela antes de ela ir ao ar.",
-    decisions: [
-      {
-        risk: "E se alguém procurar a resposta no código da página?",
-        title: "O servidor conhece a resposta",
-        detail:
-          "No Quem é o Jogador?, o navegador envia só o nome do atleta. Uma função no PostgreSQL confere a tentativa e devolve as pistas que já podem ser vistas. A resposta completa aparece no fim da partida.",
-      },
-      {
-        risk: "E se a internet cair bem na hora do palpite?",
-        title: "O mesmo palpite nunca conta duas vezes",
-        detail:
-          "Cada envio leva um identificador. Quando a conexão volta e o pedido se repete, o banco reconhece e devolve o resultado que já tinha. O teste dispara oito envios ao mesmo tempo e só um entra no placar.",
-      },
-      {
-        risk: "E se o sorteio criar uma cartela impossível?",
-        title: "A cartela já nasce resolvida",
-        detail:
-          "A Grade e o Bingo só são aceitos depois que o gerador encontra uma solução com nove atletas diferentes. Simulei um ano inteiro de desafios, e todos tinham solução.",
-      },
-      {
-        risk: "E se a mesma conta jogar no celular e no computador?",
-        title: "Uma partida, vários aparelhos",
-        detail:
-          "Cada jogada fica guardada no aparelho até o servidor confirmar. Se dois aparelhos avançaram a mesma partida, o jogo mostra as duas versões e a pessoa escolhe qual continua.",
-      },
-    ],
+      "Todo dia a torcida precisa encontrar um desafio novo, difícil na medida e possível de resolver. Ele sai de uma base com 6.227 atletas e vira grade, bingo, carreira ou palpite. O sorteio funciona sozinho, e a disputa precisa ser justa mesmo rodando no aparelho de quem joga.",
+    moment: {
+      title: "Quem jogou nestes quatro clubes?",
+      text: "Na Conexão, cada nome vale pelos clubes que liga. Dois já pontuam, um só gasta um erro, e sempre existe um craque que passou pelos quatro.",
+      rules: [
+        {
+          title: "O servidor conhece a resposta",
+          detail:
+            "No Quem é o Jogador?, o navegador envia só o nome do atleta. Uma função no PostgreSQL confere a tentativa e devolve as pistas que já podem ser vistas. A resposta completa aparece no fim da partida.",
+        },
+        {
+          title: "A cartela já nasce resolvida",
+          detail:
+            "A Grade e o Bingo só são aceitos depois que o gerador encontra uma solução com nove atletas diferentes. Simulei um ano inteiro de desafios, e todos tinham solução.",
+        },
+        {
+          title: "Uma partida, vários aparelhos",
+          detail:
+            "Cada jogada fica guardada no aparelho até o servidor confirmar. Se dois aparelhos avançaram a mesma partida, o jogo mostra as duas versões e a pessoa escolhe qual continua.",
+        },
+        {
+          title: "O palpite repetido conta uma vez",
+          detail:
+            "Se a internet cair e o jogador enviar o mesmo nome de novo, o servidor reconhece a tentativa e devolve o resultado que já estava gravado.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Escolher o desafio",
@@ -234,35 +237,35 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
       },
     ],
     role: "Desenvolvimento de produto full stack",
-    question: "Como vender a última peça uma vez só?",
+    question: "Qual peça vai faltar antes de a entrega chegar?",
     challenge:
-      "Uma camiseta em três cores e três tamanhos são nove estoques diferentes. Duas pessoas podem vender a mesma peça no mesmo segundo, o leitor não pode esperar e um saldo errado vira cliente sem produto. Tudo isso com várias lojas usando o mesmo sistema, sem uma enxergar os números da outra.",
-    decisions: [
-      {
-        risk: "E se duas pessoas venderem a última peça ao mesmo tempo?",
-        title: "Duas vendas da última peça viram uma fila",
-        detail:
-          "O banco trava a variação até o lançamento terminar. A segunda venda já encontra o saldo atualizado e recebe o aviso de que acabou. Um teste faz essa corrida acontecer de propósito.",
-      },
-      {
-        risk: "E se uma venda de vários itens falhar no meio?",
-        title: "Ou entra tudo, ou não entra nada",
-        detail:
-          "Saldo e histórico são gravados na mesma operação. Se faltar um item do lote, nada muda, e o sistema diz qual faltou e quanto ainda há dele.",
-      },
-      {
-        risk: "E se uma loja chegar aos dados de outra?",
-        title: "O banco também confere quem está pedindo",
-        detail:
-          "Além do filtro em cada consulta, as políticas do PostgreSQL separam as empresas. Os testes criam duas lojas e tentam ler, alterar e movimentar o estoque de uma pela outra.",
-      },
-      {
-        risk: "E se ninguém entender o que o código quer dizer?",
-        title: "O código se explica",
-        detail:
-          "CAMBAS-AZU-M é a camiseta básica, azul, tamanho M. O sistema monta o código a partir do nome e das opções do produto, e a loja que já tem os seus pode continuar com eles.",
-      },
-    ],
+      "Três cores e três tamanhos transformam uma camiseta em nove estoques. O total parece bom até o cliente pedir a azul M. Quem cuida da loja precisa saber o que acaba primeiro, quanto pedir e para quem, sem contar prateleira nem manter uma planilha à parte.",
+    moment: {
+      title: "84 camisetas, e ainda assim vai faltar",
+      text: "O total parece folgado. Aberto por cor e tamanho, ele conta outra história: a malharia leva 12 dias para entregar, e cinco variações não aguentam até lá.",
+      rules: [
+        {
+          title: "O pedido já sai com a quantidade",
+          detail:
+            "A sugestão cobre 30 dias de venda mais o prazo do fornecedor. A loja ajusta o que quiser e manda a lista pronta pelo WhatsApp.",
+        },
+        {
+          title: "O código se explica",
+          detail:
+            "CAMBAS-AZU-M é a camiseta básica, azul, tamanho M. O sistema monta o código a partir do nome e das opções do produto, e a loja que já tem os seus pode continuar com eles.",
+        },
+        {
+          title: "A loja começa com o que já tem",
+          detail:
+            "A planilha entra pelo arquivo ou colada na tela. Antes de gravar, o sistema mostra o que está certo e o que precisa de correção.",
+        },
+        {
+          title: "O saldo aguenta o balcão cheio",
+          detail:
+            "Se dois caixas venderem a última peça ao mesmo tempo, só uma venda passa. Um lote com item em falta não entra pela metade.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Cadastrar ou importar",
@@ -278,7 +281,7 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
       },
     ],
     implementation:
-      "A aplicação usa Next.js, Prisma e PostgreSQL, e o Stripe cuida das assinaturas. Os testes cobrem as regras de estoque, a API e a interface, inclusive as situações de corrida: vendas simultâneas, lotes cruzados e convites repetidos.",
+      "A aplicação usa Next.js, Prisma e PostgreSQL, e o Stripe cuida das assinaturas. Políticas no próprio banco separam os dados de cada empresa. Os testes cobrem as regras de estoque, a API e a interface, inclusive vendas simultâneas e lotes cruzados.",
     flow: {
       title: "Por onde a movimentação passa",
       steps: [
@@ -353,29 +356,30 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
       },
     ],
     role: "Desenvolvimento full stack",
-    question: "Quem está suspenso para o próximo jogo?",
+    question: "O jogo acabou. O que mudou no campeonato?",
     challenge:
-      "São 18 times e quatro disputas na mesma temporada: Liga, Copa Cangaço, mata-mata e Supercopa Lampião. O amarelo da Liga não conta na Copa, a virada de fase zera uma parte dos cartões, e basta remarcar um jogo para a suspensão mudar de lugar. Um erro aqui tira da partida quem podia jogar.",
-    decisions: [
-      {
-        risk: "E se a suspensão cair bem na virada para o mata-mata?",
-        title: "Cada competição mantém sua conta",
-        detail:
-          "Três amarelos na mesma disputa ou um vermelho geram a suspensão. Se a Liga acabou, ela segue para o primeiro jogo do mata-mata, com o motivo registrado.",
-      },
-      {
-        risk: "E se o jogo da suspensão for remarcado?",
-        title: "O calendário mudou, a conta é refeita",
-        detail:
-          "O sistema compara o que os cartões mandam com o que está gravado e corrige só a diferença. O que a organização decidiu à mão continua valendo.",
-      },
-      {
-        risk: "E se o mesmo time ganhar a Liga e a Copa?",
-        title: "O chaveamento segue o regulamento",
-        detail:
-          "Os seis primeiros da Liga avançam direto, e o playoff com a Copa Cangaço completa as duas vagas. Se o campeão for o mesmo nas duas, o vice da Copa disputa a Supercopa.",
-      },
-    ],
+      "São 18 times e quatro disputas na mesma temporada: Liga, Copa Cangaço, mata-mata e Supercopa Lampião. Cada súmula mexe na tabela, na artilharia, nos cartões e em quem avança. Fazer essa conta à mão, toda rodada, é pedir para errar. E quem joga quer ver tudo certo logo depois do apito.",
+    moment: {
+      title: "Uma súmula mexe no campeonato inteiro",
+      text: "Última rodada da Liga, em um exemplo. A organização fecha a partida, e o site refaz a conta de tudo o que depende dela.",
+      rules: [
+        {
+          title: "O calendário mudou, a conta é refeita",
+          detail:
+            "O sistema compara o que os cartões mandam com o que está gravado e corrige só a diferença. O que a organização decidiu à mão continua valendo.",
+        },
+        {
+          title: "O chaveamento segue o regulamento",
+          detail:
+            "Os seis primeiros da Liga avançam direto, e o playoff com a Copa Cangaço completa as duas vagas. Se o campeão for o mesmo nas duas, o vice da Copa disputa a Supercopa.",
+        },
+        {
+          title: "O cartão não se perde na virada de fase",
+          detail:
+            "O terceiro amarelo na última rodada da Liga suspende o jogador na estreia do mata-mata. O amarelo da Copa Cangaço fica em outra conta.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Registrar o lance",
@@ -456,35 +460,35 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
       },
     ],
     role: "Desenvolvimento e integração",
-    question: "O pagamento passou. E se o papel não sair?",
+    question: "Como vender e imprimir fotos sem um atendente?",
     challenge:
-      "O pedido atravessa quatro lugares que podem falhar sozinhos: a tela do totem, o Mercado Pago, o servidor e uma impressora ligada por USB a outro computador. Na frente disso há um cliente que já pagou. Imprimir duas vezes gasta papel; não imprimir deixa a pessoa sem a foto.",
-    decisions: [
-      {
-        risk: "E se alguém fingir que o Pix foi pago?",
-        title: "O aviso não vale como prova",
-        detail:
-          "A assinatura da notificação é conferida e o servidor consulta o pagamento direto no Mercado Pago. Pedido, valor e forma de pagamento precisam bater antes de liberar a impressão.",
-      },
-      {
-        risk: "E se não der para saber se a foto saiu?",
-        title: "Na dúvida, a máquina não repete sozinha",
-        detail:
-          "Se o Windows aceitou o trabalho e a resposta se perdeu, o pedido fica marcado como incerto. Uma pessoa confere a impressora antes de mandar outra cópia.",
-      },
-      {
-        risk: "E se o computador da impressora desligar no meio?",
-        title: "O agente lembra onde parou",
-        detail:
-          "Cada etapa fica em um registro no próprio computador. Ao voltar, o agente informa o que terminou e separa para revisão o que foi interrompido. O mesmo pedido, recebido de novo, não é impresso duas vezes.",
-      },
-      {
-        risk: "E se houver mais de uma cabine cobrando ao mesmo tempo?",
-        title: "A cobrança pertence à cabine",
-        detail:
-          "O totem identifica a cabine e o formato escolhido. O pagamento pode seguir por QR Code Pix ou pela maquininha Point daquela cabine.",
-      },
-    ],
+      "O cliente chega sozinho à cabine e precisa sair com a foto na mão. Ele escolhe o papel, edita a imagem e paga na mesma tela. Por trás, o pedido passa pelo Mercado Pago, pelo servidor e por uma impressora ligada a outro computador, sem ninguém ali para resolver um engano.",
+    moment: {
+      title: "A mesma foto cabe em quatro papéis",
+      text: "O formato vem primeiro. A partir dele, o totem já sabe a proporção, quantas fotos pedir e como montar a folha para a impressora. Formatos de exemplo.",
+      rules: [
+        {
+          title: "O aviso não vale como prova",
+          detail:
+            "A assinatura da notificação é conferida e o servidor consulta o pagamento direto no Mercado Pago. Pedido, valor e forma de pagamento precisam bater antes de liberar a impressão.",
+        },
+        {
+          title: "O agente lembra onde parou",
+          detail:
+            "Cada etapa fica em um registro no próprio computador. Ao voltar, o agente informa o que terminou e separa para revisão o que foi interrompido. O mesmo pedido, recebido de novo, não é impresso duas vezes.",
+        },
+        {
+          title: "A cobrança pertence à cabine",
+          detail:
+            "O totem identifica a cabine e o formato escolhido. O pagamento pode seguir por QR Code Pix ou pela maquininha Point daquela cabine.",
+        },
+        {
+          title: "Na dúvida, não imprime duas vezes",
+          detail:
+            "Se a impressora aceita a foto e para de responder, o pedido fica marcado como incerto. O operador confere antes de gastar outro papel.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Montar a foto",
@@ -578,26 +582,22 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     question: "Como dar liberdade ao escritório sem desmontar o site?",
     challenge:
       "Um hotel pede fachadas, jardins, plantas e três autoras. Um café pede quatro fotos e um parágrafo. Se o site obrigar os dois a caber no mesmo formulário, um fica vazio e o outro, espremido. E o escritório precisava publicar tudo sozinho, sem depender de quem programou.",
-    decisions: [
-      {
-        risk: "E se cada projeto pedir uma galeria diferente?",
-        title: "A página se monta em seções",
-        detail:
-          "O escritório cria as seções que quiser, com nome, texto e imagens. A página pública segue essa ordem e cuida do alinhamento, então a liberdade fica no conteúdo.",
-      },
-      {
-        risk: "E se a ficha de uma obra não servir para outra?",
-        title: "Os campos também são do escritório",
-        detail:
-          "Etapa, área, ferramentas ou número de pavimentos: cada projeto define o nome e o valor dos próprios detalhes. O que não foi preenchido não aparece.",
-      },
-      {
-        risk: "E se a obra tiver mais de uma autora?",
-        title: "Créditos ligados às arquitetas",
-        detail:
-          "O editor vincula quantas profissionais forem necessárias. A página da obra lê esses vínculos e mostra os créditos de cada uma.",
-      },
-    ],
+    moment: {
+      title: "Um hotel e um café no mesmo site",
+      text: "O escritório decide quais blocos existem em cada obra. O café não carrega os espaços vazios do hotel.",
+      rules: [
+        {
+          title: "Os campos também são do escritório",
+          detail:
+            "Etapa, área, ferramentas ou número de pavimentos: cada projeto define o nome e o valor dos próprios detalhes. O que não foi preenchido não aparece.",
+        },
+        {
+          title: "Créditos ligados às arquitetas",
+          detail:
+            "O editor vincula quantas profissionais forem necessárias. A página da obra lê esses vínculos e mostra os créditos de cada uma.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Organizar o material",
@@ -687,26 +687,22 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     question: "Como mostrar um mundo que ninguém nunca viu de perto?",
     challenge:
       "De um exoplaneta costumam restar números: massa, raio, temperatura, período orbital. Para um pesquisador, é um começo. Para um estudante, é uma tabela que fecha a porta. No NASA Space Apps, a equipe MoonMonkeys precisava colocar os dois na mesma plataforma, com catálogo, previsão e 3D.",
-    decisions: [
-      {
-        risk: "E se só houver números para mostrar?",
-        title: "As medidas viram um lugar",
-        detail:
-          "Cada registro do catálogo ganha uma esfera em 3D. No mapa, dá para girar, aproximar e clicar em um planeta para ver os dados dele.",
-      },
-      {
-        risk: "E se a pessoa nunca tiver ouvido falar em exoplaneta?",
-        title: "Dois modos de leitura",
-        detail:
-          "Quem entra escolhe a apresentação educativa ou a técnica. A escolha fica guardada no navegador e muda a linguagem de telas como a do catálogo.",
-      },
-      {
-        risk: "E se o pesquisador quiser usar os próprios dados?",
-        title: "O modelo aceita os dois lados",
-        detail:
-          "O treino recebe planetas digitados ou um arquivo CSV. Na previsão, a pessoa escolhe entre os dados da plataforma, os próprios ou os dois juntos.",
-      },
-    ],
+    moment: {
+      title: "0,8 ou 12,8: qual a diferença?",
+      text: "Na tabela, os dois números ocupam o mesmo espaço. Desenhados na mesma escala, um é menor que a Terra e o outro toma a tela.",
+      rules: [
+        {
+          title: "Dois modos de leitura",
+          detail:
+            "Quem entra escolhe a apresentação educativa ou a técnica. A escolha fica guardada no navegador e muda a linguagem de telas como a do catálogo.",
+        },
+        {
+          title: "O modelo aceita os dois lados",
+          detail:
+            "O treino recebe planetas digitados ou um arquivo CSV. Na previsão, a pessoa escolhe entre os dados da plataforma, os próprios ou os dois juntos.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Escolher um modo",
@@ -806,26 +802,22 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     question: "Como fazer o site sumir e a obra aparecer?",
     challenge:
       "Interiores se entendem em duas distâncias: a vista ampla, que mostra como os ambientes conversam, e o detalhe, que revela o encontro de dois materiais. Em uma grade única, uma das duas sempre perde. O portfólio de Rafaela Andrade precisava dar espaço às fotos sem deixar todas as obras iguais.",
-    decisions: [
-      {
-        risk: "E se a mesma grade não servir para todas as obras?",
-        title: "A sequência de fotos muda por projeto",
-        detail:
-          "A galeria aceita composições em dupla, mosaico ou formato editorial. Cada obra escolhe a sua, e a página se ajusta à seleção de imagens.",
-      },
-      {
-        risk: "E se o visitante quiser ver um detalhe de perto?",
-        title: "A imagem também tem espaço próprio",
-        detail:
-          "Um clique amplia a foto e tira o resto do caminho. Categoria, conceito e informações do projeto continuam na página para quem quer ler.",
-      },
-      {
-        risk: "E se o acervo crescer?",
-        title: "O filtro encurta o caminho",
-        detail:
-          "Categoria, local e ano reduzem a lista. Cada obra tem o próprio endereço, então a arquiteta pode mandar direto a que interessa ao cliente.",
-      },
-    ],
+    moment: {
+      title: "As mesmas fotos, três ritmos",
+      text: "A ordem e o tamanho das imagens mudam o que se percebe primeiro. Por isso cada obra escolhe a própria composição.",
+      rules: [
+        {
+          title: "A imagem também tem espaço próprio",
+          detail:
+            "Um clique amplia a foto e tira o resto do caminho. Categoria, conceito e informações do projeto continuam na página para quem quer ler.",
+        },
+        {
+          title: "O filtro encurta o caminho",
+          detail:
+            "Categoria, local e ano reduzem a lista. Cada obra tem o próprio endereço, então a arquiteta pode mandar direto a que interessa ao cliente.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Percorrer o acervo",
@@ -913,26 +905,22 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     question: "A quadra está livre quando o grupo pode jogar?",
     challenge:
       "Marcar uma partida costuma começar com alguém ligando para a quadra e terminar com o grupo inteiro esperando resposta. De um lado, os horários do estabelecimento; do outro, a agenda de quem vai jogar. A interface precisava juntar os dois e nunca oferecer um horário que já tem dono.",
-    decisions: [
-      {
-        risk: "E se o horário já estiver reservado?",
-        title: "O ocupado nem chega a ser opção",
-        detail:
-          "A tela cruza o dia da semana com os horários da quadra e com as reservas já feitas. O que está ocupado aparece desabilitado antes de o jogador tentar.",
-      },
-      {
-        risk: "E se quem entra for o dono da quadra?",
-        title: "Dois públicos, duas entradas",
-        detail:
-          "O estabelecimento tem login e cadastro próprios, publica quadras e abre horários. O jogador cai direto na busca, nas reservas e nos grupos dele.",
-      },
-      {
-        risk: "E se a partida for de um grupo?",
-        title: "A reserva pode levar o time junto",
-        detail:
-          "Ao confirmar o horário, o jogador liga a reserva a um dos grupos de que participa. Os dois ficam reunidos no perfil.",
-      },
-    ],
+    moment: {
+      title: "Sábado, 9h já tem dono",
+      text: "O jogador escolhe o dia e vê a agenda da quadra como ela está. O horário ocupado aparece, mas não aceita toque.",
+      rules: [
+        {
+          title: "Dois públicos, duas entradas",
+          detail:
+            "O estabelecimento tem login e cadastro próprios, publica quadras e abre horários. O jogador cai direto na busca, nas reservas e nos grupos dele.",
+        },
+        {
+          title: "A reserva pode levar o time junto",
+          detail:
+            "Ao confirmar o horário, o jogador liga a reserva a um dos grupos de que participa. Os dois ficam reunidos no perfil.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Encontrar a quadra",
@@ -1006,32 +994,27 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     question: "Como manter quatro contas vivas sem ficar olhando para elas?",
     challenge:
       "Em um navegador comum, as abas do mesmo site dividem o login. A saída é abrir vários navegadores e torcer: uma tela trava, outra perde a conexão, e só dá para descobrir horas depois. Juntar tudo em uma janela resolve metade. A outra metade é o aplicativo cuidar das quedas sem piorar o problema.",
-    decisions: [
-      {
-        risk: "E se duas contas do mesmo site dividirem o login?",
-        title: "Cada conta tem a própria sessão",
-        detail:
-          "Cookies e armazenamento ficam separados por conta. Ocultar uma tela não recarrega a página, e fechar uma conta guarda o perfil para reabrir depois.",
-      },
-      {
-        risk: "E se a página cair no meio do jogo?",
-        title: "A recuperação sabe a hora de parar",
-        detail:
-          "Quedas temporárias geram até três tentativas, com espera de 2, 4 e 8 minutos. Página bloqueada ou que pede login não é recarregada sozinha. Se a internet voltar antes, a conta tenta na hora.",
-      },
-      {
-        risk: "E se quatro jogos pesarem no computador?",
-        title: "Menos desenho, o mesmo jogo",
-        detail:
-          "No Pokéidle, o limite de quadros corta só o desenho da tela. O ciclo do jogo e a conexão seguem no ritmo normal em todas as contas.",
-      },
-      {
-        risk: "E se o arquivo com as contas corromper?",
-        title: "A lista tem uma cópia de segurança",
-        detail:
-          "O aplicativo volta para a última versão boa e guarda o arquivo com defeito à parte, em vez de abrir com uma lista vazia por cima.",
-      },
-    ],
+    moment: {
+      title: "Uma conta caiu. Ninguém precisou ver",
+      text: "A Conta 2 perde a conexão, e a primeira tentativa não resolve. As outras três continuam jogando.",
+      rules: [
+        {
+          title: "Cada conta tem a própria sessão",
+          detail:
+            "Cookies e armazenamento ficam separados por conta. Ocultar uma tela não recarrega a página, e fechar uma conta guarda o perfil para reabrir depois.",
+        },
+        {
+          title: "Menos desenho, o mesmo jogo",
+          detail:
+            "No Pokéidle, o limite de quadros corta só o desenho da tela. O ciclo do jogo e a conexão seguem no ritmo normal em todas as contas.",
+        },
+        {
+          title: "A lista tem uma cópia de segurança",
+          detail:
+            "O aplicativo volta para a última versão boa e guarda o arquivo com defeito à parte, em vez de abrir com uma lista vazia por cima.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Adicionar o jogo",
@@ -1110,26 +1093,27 @@ export const caseStudies: Readonly<Record<string, CaseStudy | undefined>> = {
     question: "Dá para abrir um jogo de Windows no Mac com um clique?",
     challenge:
       "Entre o Mac e o jogo existe um Windows simulado, com pastas escondidas, atalhos próprios e uma Steam inteira lá dentro. O CrossPlay precisava encontrar os jogos nesse labirinto, abrir o certo e, principalmente, saber encerrar tudo sem deixar processo solto nem derrubar o que não é dele.",
-    decisions: [
-      {
-        risk: "E se o jogo estiver escondido em uma pasta do Windows?",
-        title: "A biblioteca nasce dos arquivos locais",
-        detail:
-          "O aplicativo lê os registros que a própria Steam deixa no disco, inclusive em outras unidades, e usa as capas que já estão lá. Não pede senha.",
-      },
-      {
-        risk: "E se um desses arquivos estiver incompleto ou adulterado?",
-        title: "Só entra o que passa na conferência",
-        detail:
-          "Download pela metade fica de fora. Registro com dados trocados ou que aponte para fora da pasta da Steam é recusado, sem esconder os jogos válidos.",
-      },
-      {
-        risk: "E se fechar um jogo atingir o resto?",
-        title: "Encerrar sem atingir o resto",
-        detail:
-          "Cada sessão é ligada ao seu próprio ambiente. Ao parar um jogo, o CrossPlay encerra aquele ambiente e só libera a interface depois de confirmar que ele fechou.",
-      },
-    ],
+    moment: {
+      title: "O jogador só vê o botão Jogar",
+      text: "Outer Wilds, aqui, é a versão de Windows. Para ela abrir no Mac, uma coisa roda dentro da outra, e o CrossPlay cuida do caminho de ida e de volta.",
+      rules: [
+        {
+          title: "A biblioteca nasce dos arquivos locais",
+          detail:
+            "O aplicativo lê os registros que a própria Steam deixa no disco, inclusive em outras unidades, e usa as capas que já estão lá. Não pede senha.",
+        },
+        {
+          title: "Encerrar sem atingir o resto",
+          detail:
+            "Cada sessão é ligada ao seu próprio ambiente. Ao parar um jogo, o CrossPlay encerra aquele ambiente e só libera a interface depois de confirmar que ele fechou.",
+        },
+        {
+          title: "Só entra o que dá para abrir",
+          detail:
+            "Download pela metade fica fora da biblioteca. Um registro que aponta para fora da pasta da Steam também é recusado.",
+        },
+      ],
+    },
     workflow: [
       {
         title: "Encontrar os jogos",
